@@ -118,7 +118,7 @@ TRAYECTORIA PROFESIONAL & CLIENTES CORPORATIVOS
     Stracon, Minera Zafranal, Sierra Metals, Zinsa.
   - Sector Salud & Servicios: Clínica Internacional (Reducción 80% ETL).
   - Mercados de Capitales: NUAM Exchange (Integración de Bolsas de Santiago, Lima y Colombia).
-  - Agroindustria & Consumo: Ecosac Agrícola, Ecuajugos, Industrias San Miguel, R束kys.
+  - Agroindustria & Consumo: Ecosac Agrícola, Ecuajugos, Industrias San Miguel, Grupo Rokys.
   - Logística & Sector Público: Talma Servicios Aeroportuarios, Ambipar, Osinergmin.
 
 • UNJFSC (Ene. 2022 – Mar. 2022)

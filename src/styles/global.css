@@ -24,8 +24,6 @@ body {
   color: #f1f5f9;
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
   overflow-x: hidden;
-  selection-background-color: rgba(0, 243, 255, 0.25);
-  selection-color: #ffffff;
 }
 
 ::selection {

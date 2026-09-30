@@ -21,6 +21,9 @@ export default {
         'glass-border': 'rgba(255, 255, 255, 0.12)',
         'glass-border-cyan': 'rgba(0, 243, 255, 0.3)',
       },
+      screens: {
+        'xs': '420px',
+      },
       fontFamily: {
         sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'Fira Code', 'monospace'],

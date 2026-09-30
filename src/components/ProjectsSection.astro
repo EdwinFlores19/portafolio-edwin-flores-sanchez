@@ -39,6 +39,9 @@ import { getAssetUrl } from '../utils/assets';
         <button data-filter="Data Science" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-amber-400/50 transition-all font-semibold">
           📊 Data & ML
         </button>
+        <button data-filter="E-Commerce" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-cyan-400/50 transition-all font-semibold">
+          🛍️ E-Commerce
+        </button>
       </div>
     </div>
 
@@ -314,5 +317,11 @@ import { getAssetUrl } from '../utils/assets';
   closeBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) modal.classList.add('hidden');
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal?.classList.contains('hidden')) {
+      modal?.classList.add('hidden');
+    }
   });
 </script>

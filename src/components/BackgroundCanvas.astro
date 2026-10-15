@@ -129,15 +129,22 @@
     }
 
     let isVisible = true;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     document.addEventListener('visibilitychange', () => {
       isVisible = !document.hidden;
       if (isVisible) {
-        animate();
+        cancelAnimationFrame(animationFrameId);
+        if (!prefersReducedMotion) {
+          animationFrameId = requestAnimationFrame(animate);
+        }
+      } else {
+        cancelAnimationFrame(animationFrameId);
       }
     });
 
     function animate() {
-      if (!isVisible) return;
+      if (!isVisible || prefersReducedMotion) return;
       if (!ctx) return;
 
       ctx.clearRect(0, 0, width, height);

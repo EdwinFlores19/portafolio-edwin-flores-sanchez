@@ -54,6 +54,8 @@ import { getAssetUrl } from '../utils/assets';
           <img
             src={getAssetUrl(flagshipProject.image)}
             alt={flagshipProject.title}
+            loading="lazy"
+            decoding="async"
             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 brightness-95 contrast-105"
           />
           <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-deep-obsidian via-transparent to-transparent"></div>

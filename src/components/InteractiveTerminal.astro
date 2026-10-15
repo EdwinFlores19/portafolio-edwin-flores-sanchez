@@ -42,6 +42,10 @@ import { terminalCommands } from '../data/terminalCommands';
 
       <div class="flex items-center gap-2 text-xs text-slate-400">
         <span class="hidden sm:inline text-[11px]">UTC-5</span>
+        <button id="term-sound-btn" class="text-[11px] hover:text-cyan-400 px-2 py-0.5 rounded hover:bg-white/5 transition-colors flex items-center gap-1" title="Activar/Silenciar efectos sonoros">
+          <span id="term-sound-icon">🔊</span>
+          <span id="term-sound-label" class="hidden xs:inline text-[10px]">Audio</span>
+        </button>
         <button id="term-clear-btn" class="text-[11px] hover:text-cyan-400 px-2 py-0.5 rounded hover:bg-white/5 transition-colors">
           [clear]
         </button>
@@ -74,6 +78,7 @@ import { terminalCommands } from '../data/terminalCommands';
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="projects">projects</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="experience">experience</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="hire">hire ⭐</button>
+      <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-cyan-950/40 hover:bg-cyan-900/60 text-cyan-200 border border-cyan-500/40 transition-all font-bold" data-cmd="cv">cv 📄</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-amber-950/40 hover:bg-amber-900/60 text-amber-300 border border-amber-500/40 transition-all" data-cmd="joke">joke 😄</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="coffee">coffee ☕</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="contact">contact</button>
@@ -112,6 +117,9 @@ import { terminalCommands } from '../data/terminalCommands';
   const minBtn = document.getElementById('term-min-btn');
   const maxBtn = document.getElementById('term-max-btn');
   const clearBtn = document.getElementById('term-clear-btn');
+  const soundBtn = document.getElementById('term-sound-btn');
+  const soundIcon = document.getElementById('term-sound-icon');
+  const soundLabel = document.getElementById('term-sound-label');
   const input = document.getElementById('terminal-input') as HTMLInputElement;
   const submitBtn = document.getElementById('terminal-submit-btn');
   const historyEl = document.getElementById('terminal-history');
@@ -122,9 +130,11 @@ import { terminalCommands } from '../data/terminalCommands';
   const commandHistory: string[] = [];
   let historyCursor = -1;
   let isMaximized = false;
+  let isSoundMuted = false;
 
   // Web Audio Synth for Cyber Sound Effects (No external files)
   function playCyberBeep(freq = 600, duration = 0.05) {
+    if (isSoundMuted) return;
     try {
       const AudioContext = window.AudioContext || (window as any).webkitAudioContext;
       if (!AudioContext) return;
@@ -143,6 +153,13 @@ import { terminalCommands } from '../data/terminalCommands';
       // Audio autoplay policy fallback
     }
   }
+
+  soundBtn?.addEventListener('click', () => {
+    isSoundMuted = !isSoundMuted;
+    if (soundIcon) soundIcon.textContent = isSoundMuted ? '🔇' : '🔊';
+    if (soundLabel) soundLabel.textContent = isSoundMuted ? 'Muted' : 'Audio';
+    if (!isSoundMuted) playCyberBeep(800, 0.05);
+  });
 
   function toggleTerminal() {
     modal?.classList.toggle('hidden');
@@ -234,8 +251,10 @@ import { terminalCommands } from '../data/terminalCommands';
       'tarifa': 'salary',
       'ayuda': 'help',
       'cls': 'clear',
-      'cv': 'whoami',
-      'curriculum': 'whoami'
+      'cv': 'cv',
+      'curriculum': 'cv',
+      'resume': 'cv',
+      'hojadevida': 'cv',
     };
 
     const targetKey = aliases[cmd] || aliases[normalized] || cmd;
@@ -250,7 +269,14 @@ import { terminalCommands } from '../data/terminalCommands';
 
     const userLine = document.createElement('div');
     userLine.className = 'text-cyan-300 flex items-center gap-2 pt-2 border-t border-white/5';
-    userLine.innerHTML = `<span class="text-emerald-400 font-bold">>_</span> <span class="font-bold">${cmd}</span>`;
+    const promptSpan = document.createElement('span');
+    promptSpan.className = 'text-emerald-400 font-bold';
+    promptSpan.textContent = '>_';
+    const cmdSpan = document.createElement('span');
+    cmdSpan.className = 'font-bold';
+    cmdSpan.textContent = rawCmd.trim();
+    userLine.appendChild(promptSpan);
+    userLine.appendChild(cmdSpan);
     historyEl?.appendChild(userLine);
 
     if (targetKey === 'clear') {
@@ -266,7 +292,13 @@ import { terminalCommands } from '../data/terminalCommands';
       const response = terminalCommands[targetKey];
       respDiv.textContent = typeof response === 'string' ? response : response.output;
     } else {
-      respDiv.innerHTML = `<span class="text-rose-400 font-semibold">Comando no reconocido: '${cmd}'.</span>\nEscribe <strong class="text-cyan-300">'help'</strong> para explorar los módulos disponibles o utiliza los botones de acceso rápido.`;
+      const errSpan = document.createElement('span');
+      errSpan.className = 'text-rose-400 font-semibold';
+      errSpan.textContent = `Comando no reconocido: '${rawCmd.trim()}'.\n`;
+      const tipSpan = document.createElement('span');
+      tipSpan.innerHTML = `Escribe <strong class="text-cyan-300">'help'</strong> para explorar los módulos disponibles o utiliza los botones de acceso rápido.`;
+      respDiv.appendChild(errSpan);
+      respDiv.appendChild(tipSpan);
     }
 
     historyEl?.appendChild(respDiv);

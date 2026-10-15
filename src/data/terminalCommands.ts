@@ -13,6 +13,7 @@ export const terminalCommands: Record<string, string | CommandResponse> = {
   • certs           - Certificaciones oficiales SAP Learning, Google Cloud y Anthropic
   • cleancore       - Filosofía de arquitectura desacoplada y reducción de TCO
   • hire            - Caso de negocio y propuesta de valor para directores/reclutadores
+  • cv              - Resumen curricular ejecutivo de Edwin Flores
   • contact         - Canales de contacto directo, teléfono y WhatsApp corporativo
   • joke            - Humor corporativo inteligente sobre SAP, IA y consultoría
   • coffee          - Protocolo de compilación de energía para Go-Lives
@@ -20,6 +21,24 @@ export const terminalCommands: Record<string, string | CommandResponse> = {
   • matrix          - Protocolo Enterprise Matrix (Píldora Azul vs. Píldora Roja)
   • dance           - Cómo la disciplina artística potencia el trabajo bajo presión
   • clear           - Limpiar la pantalla de la consola`,
+
+  cv: `══════════════════════════════════════════════════════════════════════
+CURRICULUM VITAE EJECUTIVO // EDWIN JUNIOR FLORES SANCHEZ
+══════════════════════════════════════════════════════════════════════
+• Perfil: Consultor Funcional SAP S/4HANA (MM, PS, FICO) & Ingeniero de Sistemas
+• Empresa: SEIDOR Consulting (+2 años, +17 implementaciones corporativas)
+• Formación: USIL — Egresado en Tercio Superior de Ingeniería de Sistemas
+• Hitos de Impacto:
+  - Reducción del 80% en tiempos de migración con Agentes IA y ETL Python (Clínica Internacional)
+  - 1er Lugar en Concurso Capstone de Titulación USIL (Proyecto RIA)
+  - Primera implementación nacional de SAP S/4HANA Public Edition (Zafranal)
+• Idiomas: Español (Nativo), Inglés Avanzado (Británico / PUCP)
+• Disponibilidad: Proyectos Locales e Internacionales (Presencial / Remoto / Híbrido)
+
+¿Deseas coordinar una entrevista o recibir el CV en PDF?
+-> WhatsApp Directo: https://wa.me/51910193590
+-> Teléfono: (+51) 910 193 590
+-> Correo: ejuniorfloress@gmail.com`,
 
   whoami: `══════════════════════════════════════════════════════════════════════
 EDWIN JUNIOR FLORES SANCHEZ

@@ -36,6 +36,10 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
     <meta name="author" content={profile.fullName} />
     <meta name="keywords" content="Edwin Flores, Edwin Flores Sanchez, Consultor SAP, SAP S/4HANA, SAP MM, SAP PS, SAP FICO, Clean Core, Inteligencia Artificial, Agentes IA, Claude Anthropic, Python, SEIDOR, USIL" />
 
+    <!-- Cybersecurity & Privacy Meta Tags -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -50,25 +54,59 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImageUrl} />
 
-    <!-- JSON-LD Structured Data for Google -->
+    <!-- Rich JSON-LD Structured Data for Google (Person & Professional Profile) -->
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": profile.fullName,
-      "alternateName": profile.name,
-      "jobTitle": profile.title,
-      "worksFor": {
-        "@type": "Organization",
-        "name": "SEIDOR Consulting"
-      },
-      "alumniOf": {
-        "@type": "EducationalOrganization",
-        "name": "Universidad San Ignacio de Loyola (USIL)"
-      },
-      "url": "https://edwinflores19.github.io",
-      "sameAs": [
-        profile.linkedin,
-        profile.github
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://edwinflores19.github.io/#person",
+          "name": profile.fullName,
+          "alternateName": profile.name,
+          "jobTitle": profile.title,
+          "description": profile.pitch,
+          "worksFor": {
+            "@type": "Organization",
+            "name": "SEIDOR Consulting",
+            "url": "https://www.seidor.com"
+          },
+          "alumniOf": {
+            "@type": "EducationalOrganization",
+            "name": "Universidad San Ignacio de Loyola (USIL)",
+            "url": "https://www.usil.edu.pe"
+          },
+          "knowsAbout": [
+            "SAP S/4HANA",
+            "SAP MM (Materials Management)",
+            "SAP PS (Project System)",
+            "SAP FI/CO (Finance & Controlling)",
+            "Clean Core Architecture",
+            "Autonomous AI Agents",
+            "Python",
+            "Model Context Protocol (MCP)",
+            "Enterprise Data Migration",
+            "ABAP"
+          ],
+          "award": [
+            "1er Lugar Concurso Capstone USIL 2025 (Proyecto RIA)",
+            "Tercio Superior Ingeniería de Sistemas de Información USIL"
+          ],
+          "url": "https://edwinflores19.github.io",
+          "sameAs": [
+            profile.linkedin,
+            profile.github
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://edwinflores19.github.io/#website",
+          "url": "https://edwinflores19.github.io",
+          "name": `${profile.fullName} | Portfolio`,
+          "author": {
+            "@id": "https://edwinflores19.github.io/#person"
+          },
+          "inLanguage": "es"
+        }
       ]
     })} />
   </head>

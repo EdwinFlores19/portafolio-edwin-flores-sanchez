@@ -19,6 +19,13 @@ html {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Accessible High-Contrast Focus Visible Rings for Keyboard Navigation */
+:focus-visible {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
 body {
   background-color: var(--deep-bg);
   color: #f1f5f9;

@@ -25,15 +25,15 @@ import { profile } from '../data/profile';
     </a>
 
     <!-- Desktop Navigation Links (Cleanly visible on XL+ screens with ample spacing) -->
-    <nav class="hidden xl:flex items-center gap-1.5 2xl:gap-2.5 text-xs font-semibold text-slate-300 font-mono">
-      <a href="#home" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#inicio</a>
-      <a href="#bridge" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#puente-ia</a>
-      <a href="#projects" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#proyectos</a>
-      <a href="#experience" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#experiencia</a>
-      <a href="#skills" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#skills</a>
-      <a href="#certificaciones" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#certificaciones</a>
-      <a href="#human" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#humano</a>
-      <a href="#contact" class="px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#contacto</a>
+    <nav class="hidden xl:flex items-center gap-1.5 2xl:gap-2.5 text-xs font-semibold text-slate-300 font-mono" id="desktop-nav">
+      <a href="#home" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#inicio</a>
+      <a href="#bridge" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#puente-ia</a>
+      <a href="#projects" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#proyectos</a>
+      <a href="#experience" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#experiencia</a>
+      <a href="#skills" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#skills</a>
+      <a href="#certificaciones" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#certificaciones</a>
+      <a href="#human" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#humano</a>
+      <a href="#contact" class="nav-link px-2.5 2xl:px-3 py-1.5 rounded-full hover:text-cyan-400 hover:bg-cyan-500/10 transition-all">#contacto</a>
     </nav>
 
     <!-- Quick CTA & Terminal Trigger -->
@@ -143,4 +143,46 @@ import { profile } from '../data/profile';
   }
   termBtn?.addEventListener('click', openTerminal);
   mobileTermBtn?.addEventListener('click', openTerminal);
+
+  // Active Section ScrollSpy
+  const desktopNavLinks = document.querySelectorAll('.nav-link');
+  const sections = document.querySelectorAll('section[id]');
+
+  function setActiveNavLink(id: string) {
+    desktopNavLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === `#${id}` || (id === 'certificaciones' && href === '#certificaciones')) {
+        link.classList.add('text-cyan-300', 'bg-cyan-500/20', 'border', 'border-cyan-400/40', 'shadow-neon-cyan/20');
+        link.classList.remove('text-slate-300');
+      } else {
+        link.classList.remove('text-cyan-300', 'bg-cyan-500/20', 'border', 'border-cyan-400/40', 'shadow-neon-cyan/20');
+        link.classList.add('text-slate-300');
+      }
+    });
+
+    mobileLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      if (href === `#${id}`) {
+        link.classList.add('text-cyan-300', 'bg-cyan-500/20', 'font-bold');
+        link.classList.remove('text-slate-300');
+      } else {
+        link.classList.remove('text-cyan-300', 'bg-cyan-500/20', 'font-bold');
+        link.classList.add('text-slate-300');
+      }
+    });
+  }
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.target.id) {
+          setActiveNavLink(entry.target.id);
+        }
+      });
+    }, {
+      rootMargin: '-20% 0px -65% 0px'
+    });
+
+    sections.forEach(sec => observer.observe(sec));
+  }
 </script>

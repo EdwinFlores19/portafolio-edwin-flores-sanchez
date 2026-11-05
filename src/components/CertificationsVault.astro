@@ -72,13 +72,13 @@ import { certifications } from '../data/certifications';
                 href={cert.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-cyan-400 hover:text-white font-bold transition-colors ml-auto"
+                class="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-xl text-cyan-400 hover:text-white hover:bg-cyan-500/10 font-bold transition-colors ml-auto"
               >
                 <span>Verificar Oficial</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
               </a>
             ) : (
-              <span class="text-xs text-emerald-400 ml-auto flex items-center gap-1 font-bold">
+              <span class="inline-flex items-center gap-1 min-h-[44px] py-2 px-3 text-xs text-emerald-400 ml-auto font-bold">
                 <span>✓</span> Acreditado
               </span>
             )}

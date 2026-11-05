@@ -182,12 +182,12 @@ import { getAssetUrl } from '../utils/assets';
                 {proj.description}
               </p>
 
-              <!-- Metrics if any -->
+              <!-- Metrics if any (Cleanly Wrapped without Truncation Glitches) -->
               {proj.metrics && (
                 <div class="grid grid-cols-3 gap-1.5 sm:gap-2 py-2 border-y border-white/10 font-mono text-center">
                   {proj.metrics.map(m => (
-                    <div class="p-1.5 sm:p-2 rounded-xl bg-white/[0.03] border border-white/5 overflow-hidden">
-                      <span class="block text-xs sm:text-sm md:text-base font-black text-cyan-400 truncate">{m.value}</span>
+                    <div class="p-1.5 sm:p-2 rounded-xl bg-white/[0.03] border border-white/5 flex flex-col justify-center min-h-[58px]">
+                      <span class="block text-xs sm:text-sm md:text-base font-black text-cyan-400 break-words leading-tight">{m.value}</span>
                       <span class="block text-[9px] sm:text-[10px] md:text-[11px] text-slate-300 uppercase font-semibold leading-tight mt-0.5">{m.label}</span>
                     </div>
                   ))}
@@ -204,14 +204,14 @@ import { getAssetUrl } from '../utils/assets';
               </div>
             </div>
 
-            <!-- Bottom Actions / Links -->
+            <!-- Bottom Actions / Links (Accessible >=44px touch targets) -->
             <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-mono">
               {proj.githubUrl && (
                 <a
                   href={proj.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-cyan-500/20 text-cyan-300 hover:text-white border border-white/10 hover:border-cyan-400/40 font-bold transition-all"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 min-h-[44px] rounded-xl bg-white/5 hover:bg-cyan-500/20 text-cyan-300 hover:text-white border border-white/10 hover:border-cyan-400/40 font-bold transition-all"
                 >
                   <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
                   <span>Ver en GitHub</span>
@@ -222,7 +222,7 @@ import { getAssetUrl } from '../utils/assets';
                   href={proj.demoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-cyan-400 text-slate-950 font-bold hover:bg-white transition-all shadow-neon-cyan ml-auto"
+                  class="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-cyan-400 text-slate-950 font-bold hover:bg-white transition-all shadow-neon-cyan ml-auto"
                 >
                   <span>Abrir Demo</span>
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
@@ -242,16 +242,26 @@ import { getAssetUrl } from '../utils/assets';
 
   </div>
 
-  <!-- Modal for RIA Architecture Deep-Dive -->
-  <div id="ria-modal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md hidden">
+  <!-- Modal for RIA Architecture Deep-Dive (Accessible Dialog & Focus Management) -->
+  <div
+    id="ria-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="ria-modal-title"
+    class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md hidden"
+  >
     <div class="glass-panel rounded-3xl p-5 sm:p-8 max-w-2xl w-full border border-amber-500/50 space-y-6 relative shadow-2xl max-h-[88vh] overflow-y-auto">
-      <button id="close-ria-modal-btn" class="absolute top-4 right-4 p-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors text-base font-bold">
+      <button
+        id="close-ria-modal-btn"
+        aria-label="Cerrar modal de arquitectura técnica RIA"
+        class="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors text-base font-bold"
+      >
         ✕
       </button>
 
       <div class="space-y-2">
         <span class="text-xs sm:text-sm font-mono font-bold text-amber-400 uppercase tracking-wider">Detalle de Ingeniería • USIL Capstone</span>
-        <h3 class="text-2xl sm:text-3xl font-black text-white font-display">Arquitectura del Proyecto RIA (Reactive Intelligent Agent)</h3>
+        <h3 id="ria-modal-title" class="text-2xl sm:text-3xl font-black text-white font-display">Arquitectura del Proyecto RIA (Reactive Intelligent Agent)</h3>
       </div>
 
       <div class="space-y-4 text-sm text-slate-200 leading-relaxed font-sans">
@@ -274,7 +284,7 @@ import { getAssetUrl } from '../utils/assets';
           href="https://edwinflores19.github.io/PORTAFOLIO-EDWIN-FLORES-2025-2/#ria-project"
           target="_blank"
           rel="noopener noreferrer"
-          class="px-5 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold hover:bg-white transition-colors"
+          class="px-5 py-3 min-h-[44px] flex items-center rounded-xl bg-amber-400 text-slate-950 font-bold hover:bg-white transition-colors"
         >
           Visitar Documentación Completa
         </a>
@@ -310,20 +320,38 @@ import { getAssetUrl } from '../utils/assets';
     });
   });
 
-  // RIA Modal Open/Close
+  // RIA Modal Open/Close & Focus Return
   const modal = document.getElementById('ria-modal');
   const openBtns = document.querySelectorAll('.open-ria-modal-btn');
   const closeBtn = document.getElementById('close-ria-modal-btn');
+  let lastActiveElement: HTMLElement | null = null;
 
-  openBtns.forEach(b => b.addEventListener('click', () => modal?.classList.remove('hidden')));
-  closeBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+  function openRiaModal(trigger: HTMLElement) {
+    lastActiveElement = trigger;
+    modal?.classList.remove('hidden');
+    closeBtn?.focus();
+  }
+
+  function closeRiaModal() {
+    modal?.classList.add('hidden');
+    lastActiveElement?.focus();
+  }
+
+  openBtns.forEach(b => {
+    b.addEventListener('click', (e) => {
+      openRiaModal(e.currentTarget as HTMLElement);
+    });
+  });
+
+  closeBtn?.addEventListener('click', closeRiaModal);
+
   modal?.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.add('hidden');
+    if (e.target === modal) closeRiaModal();
   });
 
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !modal?.classList.contains('hidden')) {
-      modal?.classList.add('hidden');
+      closeRiaModal();
     }
   });
 </script>

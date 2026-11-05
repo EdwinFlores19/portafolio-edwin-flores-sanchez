@@ -143,7 +143,10 @@ import { profile } from '../data/profile';
           </div>
 
           <div class="space-y-2 font-mono text-xs sm:text-sm">
-            <label for="message" class="text-slate-200 font-bold block">Mensaje o Requerimiento</label>
+            <div class="flex items-center justify-between">
+              <label for="message" class="text-slate-200 font-bold block">Mensaje o Requerimiento</label>
+              <span id="char-count" class="text-[11px] text-slate-400">0 / 2000</span>
+            </div>
             <textarea
               id="message"
               rows="4"
@@ -180,13 +183,23 @@ import { profile } from '../data/profile';
           </p>
         </form>
 
-        <!-- Notification Toast -->
-        <div id="contact-toast" class="hidden mt-4 p-4 rounded-2xl bg-emerald-950/90 border border-emerald-500/60 text-emerald-200 font-mono text-xs sm:text-sm flex items-center gap-3">
-          <span class="text-xl">✓</span>
-          <div>
-            <span class="font-bold block text-white" id="toast-title">¡Mensaje preparado exitosamente!</span>
-            <span class="text-slate-200 text-xs" id="toast-desc">Se abrirá tu cliente de mensajería para confirmar el envío.</span>
+        <!-- Notification Toast (Screen Reader Accessible & Auto-Dismiss) -->
+        <div
+          id="contact-toast"
+          role="status"
+          aria-live="polite"
+          class="hidden mt-4 p-4 rounded-2xl bg-emerald-950/95 border border-emerald-500/70 text-emerald-200 font-mono text-xs sm:text-sm flex items-center justify-between gap-3 shadow-lg shadow-emerald-900/30 transition-all duration-300"
+        >
+          <div class="flex items-center gap-3">
+            <span class="text-xl text-emerald-400 font-black">✓</span>
+            <div>
+              <span class="font-bold block text-white" id="toast-title">¡Mensaje preparado exitosamente!</span>
+              <span class="text-slate-200 text-xs" id="toast-desc">Se abrirá tu cliente de mensajería para confirmar el envío.</span>
+            </div>
           </div>
+          <button id="close-toast-btn" class="p-1 rounded-lg text-emerald-300 hover:text-white hover:bg-emerald-900/50" aria-label="Cerrar notificación">
+            ✕
+          </button>
         </div>
 
       </div>
@@ -202,14 +215,36 @@ import { profile } from '../data/profile';
   const toast = document.getElementById('contact-toast');
   const toastTitle = document.getElementById('toast-title');
   const toastDesc = document.getElementById('toast-desc');
+  const closeToastBtn = document.getElementById('close-toast-btn');
+  const messageInput = document.getElementById('message') as HTMLTextAreaElement;
+  const charCount = document.getElementById('char-count');
+  let toastTimer: number | undefined;
+
+  // Live Character Counter
+  messageInput?.addEventListener('input', () => {
+    if (charCount) {
+      charCount.textContent = `${messageInput.value.length} / 2000`;
+    }
+  });
 
   function showToast(title: string, desc: string) {
     if (toast && toastTitle && toastDesc) {
+      if (toastTimer) clearTimeout(toastTimer);
       toastTitle.textContent = title;
       toastDesc.textContent = desc;
       toast.classList.remove('hidden');
+
+      // Auto-dismiss after 4.5 seconds
+      toastTimer = window.setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 4500);
     }
   }
+
+  closeToastBtn?.addEventListener('click', () => {
+    if (toastTimer) clearTimeout(toastTimer);
+    toast?.classList.add('hidden');
+  });
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();

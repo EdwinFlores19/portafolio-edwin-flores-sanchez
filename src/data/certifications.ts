@@ -64,6 +64,19 @@ export const certifications: Certification[] = [
     featured: true
   },
   {
+    id: "sap-clean-core-extensibility",
+    title: "Clean Core Strategy & Cloud Extensibility in SAP S/4HANA",
+    issuer: "SAP",
+    issuerLogoType: "sap",
+    category: "Enterprise ERP",
+    issueDate: "2025",
+    description: "Especialización oficial en la estrategia Clean Core de SAP: desacoplamiento del core transaccional, extensiones on-stack con ABAP Cloud y extensiones side-by-side utilizando SAP Business Technology Platform (BTP).",
+    credentialUrl: "https://learning.sap.com/learning-journeys/clean-core-extensibility-for-sap-s4hana-cloud",
+    badgeCode: "SAP-CLEAN-CORE-EXT",
+    skillsAcquired: ["Clean Core Architecture", "ABAP Cloud", "SAP BTP Extensibility", "Decoupled Extensions"],
+    featured: true
+  },
+  {
     id: "usil-systems-engineering",
     title: "Grado de Bachiller en Ingeniería de Sistemas de Información",
     issuer: "USIL",

@@ -79,8 +79,9 @@
     function initParticles() {
       particles = [];
       packets = [];
-      const densityDivider = width < 768 ? 16000 : 10000;
-      const count = Math.min(Math.floor((width * height) / densityDivider), 110);
+      const densityDivider = width < 768 ? 24000 : 12000;
+      const maxCount = width < 768 ? 32 : 80;
+      const count = Math.min(Math.floor((width * height) / densityDivider), maxCount);
 
       for (let i = 0; i < count; i++) {
         const colorObj = Math.random() < 0.65 ? colors[0] : (Math.random() < 0.85 ? colors[2] : colors[3]);
@@ -177,12 +178,15 @@
           }
         }
 
-        // Draw connections with next particles
+        // Draw connections with next particles (Optimized with early bounding box rejection)
         for (let j = i + 1; j < particles.length; j++) {
           const p2 = particles[j];
-          const dx = p1.x - p2.x;
-          const dy = p1.y - p2.y;
-          const distSq = dx * dx + dy * dy;
+          const absDx = Math.abs(p1.x - p2.x);
+          if (absDx > maxDist) continue;
+          const absDy = Math.abs(p1.y - p2.y);
+          if (absDy > maxDist) continue;
+
+          const distSq = absDx * absDx + absDy * absDy;
 
           if (distSq < maxDistSq) {
             const dist = Math.sqrt(distSq);

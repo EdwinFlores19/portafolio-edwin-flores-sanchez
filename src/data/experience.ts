@@ -1,6 +1,18 @@
+﻿export type Industry =
+  | 'Salud'
+  | 'Minería'
+  | 'Financiero'
+  | 'Consumo Masivo'
+  | 'Aviación'
+  | 'Agroindustria'
+  | 'Servicios'
+  | 'Sector Público'
+  | 'Tecnología'
+  | 'Educación';
+
 export interface ClientProject {
   client: string;
-  industry: 'Salud' | 'Minería' | 'Financiero' | 'Consumo Masivo' | 'Aviación' | 'Agroindustria' | 'Servicios' | 'Sector Público' | 'Tecnología';
+  industry: Industry;
   period: string;
   role: string;
   impactHighlight?: string;
@@ -19,107 +31,133 @@ export interface CompanyExperience {
   projects: ClientProject[];
 }
 
+/**
+ * Fuente de verdad: CV actualizado (noviembre 2026).
+ * Orden: del más reciente al más antiguo.
+ */
 export const experiences: CompanyExperience[] = [
   {
-    company: "SEIDOR Consulting",
-    roleTitle: "Consultor Funcional SAP S/4HANA & Automatización con IA",
+    company: "SEIDOR",
+    roleTitle: "Consultor Funcional SAP S/4HANA (Proyectos en paralelo)",
     period: "Feb. 2024 – Actualidad",
     location: "Lima, Perú",
-    summary: "Liderazgo funcional y técnico en más de 17 proyectos corporativos de gran escala. Especialista en la conjunción de los módulos MM, PS, FICO y Clean Core con Inteligencia Artificial aplicada (Pipelines ETL automáticos y Agentes que operan SAP GUI/Fiori de forma autónoma).",
+    summary:
+      "17 intervenciones en implementaciones Greenfield, migraciones selectivas Bluefield, rollouts y upgrades sobre Cloud Public, Cloud Private y On-Premise, en proyectos GROW y RISE with SAP. Módulos FI/CO, MM y PS, con automatización de pruebas y del proceso ETL mediante Python e IA.",
     isCurrent: true,
     projects: [
       {
-        client: "Clínica Internacional",
-        industry: "Salud",
-        period: "Jul. 2026 – Actualidad",
-        role: "Líder de Migración de Datos - Upgrade SAP S/4HANA",
-        impactHighlight: "Reducción del 80% en tiempos de migración con Pipeline ETL en Python y Agentes Autónomos",
+        client: "Universidad Andina del Cusco",
+        industry: "Educación",
+        period: "Nov. 2026 – Actualidad",
+        role: "Consultor Funcional SAP PS — Pruebas integrales S/4HANA Public",
+        impactHighlight: "Pruebas end-to-end de PS e integración con FI/CO y MM hasta el go-live",
         description: [
-          "Lideré el equipo de migración del upgrade: definición de estrategia, ejecución y control de carga de millones de registros maestros y transaccionales.",
-          "Diseñé un pipeline ETL automatizado con IA en Python que reemplazó la extracción manual, automatizando la transformación a plantillas SAP y la carga vía Migration Cockpit, reduciendo en un 80% los tiempos de ciclo.",
-          "Construí agentes de IA autónomos que operan SAP GUI y Fiori: ejecutan transacciones, realizan cargas masivas, capturan evidencia gráfica y generan la documentación funcional automáticamente.",
-          "Control estricto de cuadres origen-destino, gobierno de rechazos, reprocesos y planificación de cutover con mock loads exhaustivos."
+          "Ejecuto pruebas integrales end-to-end de SAP PS (estructuras WBS, actividades, presupuesto, ejecución de costos y liquidación) y su integración con FI/CO y MM, hasta el go-live.",
+          "Gestiono incidencias, seguimiento de correcciones, pruebas de regresión y evidencias para la salida en vivo."
         ],
-        modules: ["MM", "Migration Cockpit", "Clean Core", "Fiori"],
-        techStack: ["Python", "IA Agents", "SAP S/4HANA", "SAP Migration Cockpit", "Fiori UI5"]
+        modules: ["PS", "FI/CO", "MM"],
+        techStack: ["SAP S/4HANA Cloud Public", "SAP PS", "Pruebas de Regresión"]
       },
       {
         client: "Ambipar",
         industry: "Servicios",
         period: "Jul. 2026 – Actualidad",
-        role: "Consultor Funcional SAP PS - Roll Out SAP S/4HANA",
-        impactHighlight: "Control presupuestal e integración integral de proyectos con MM y FICO",
+        role: "Consultor Funcional SAP PS & CO — Rollout SAP S/4HANA",
+        impactHighlight: "Liderazgo del módulo PS e integración con FI/CO y MM",
         description: [
-          "Lideré el módulo de Project System (PS) estructurando WBS (PEP), redes de actividades, hitos operativos, planificación y control presupuestal estricto.",
-          "Aseguré la integración transversal PS–FI/CO/MM: imputación de costos, liquidaciones, compras por proyecto y parametrización de flujos logísticos.",
-          "Gestión de requerimientos de negocio, pruebas integrales y capacitación técnica a usuarios clave."
+          "Lidero el módulo de PS utilizando estructuras WBS, actividades, hitos, planificación y control presupuestal de proyectos.",
+          "Coordino la integración de PS con FI/CO y MM (imputación de costos, liquidación y compras por proyecto) y gestiono requerimientos, documentación, pruebas y soporte a usuarios clave."
         ],
-        modules: ["PS", "FI/CO", "MM"],
-        techStack: ["SAP S/4HANA", "SAP PS", "WBS Architecture", "Cross-Module Integration"]
+        modules: ["PS", "CO", "FI/CO", "MM"],
+        techStack: ["SAP S/4HANA", "SAP PS", "Estructuras WBS", "Integración Cross-Module"]
       },
       {
-        client: "Antamina",
-        industry: "Minería",
-        period: "May. 2026 – Jun. 2026",
-        role: "Testeador Funcional - Upgrade S/4HANA, Módulo PS",
-        impactHighlight: "Validación de estabilidad presupuestal bajo lineamientos Clean Core",
-        description: [
-          "Ejecución de pruebas funcionales y de regresión sobre el módulo PS durante el upgrade mayor de versión.",
-          "Validación de integraciones cross-module bajo principios Clean Core para garantizar extensibilidad limpia.",
-          "Gestión de scripts de prueba, control de incidencias y recopilación de evidencias asistida por IA."
-        ],
-        modules: ["PS", "Clean Core"],
-        techStack: ["SAP S/4HANA", "Clean Core", "Documentación Asistida por IA", "Panaya"]
-      },
-      {
-        client: "SEIDOR (Iniciativa Estratégica)",
+        client: "PRODAC",
         industry: "Tecnología",
-        period: "Abr. 2026 – Jun. 2026",
-        role: "Capacitador de AI - SAP Joule, GROW & RISE with SAP",
-        impactHighlight: "Formación de consultores en IA Generativa ERP y Clean Core",
+        period: "Oct. 2026 – Nov. 2026",
+        role: "Consultor SAP Cloud ALM — RISE with SAP: Configuración y Pruebas Integrales",
+        impactHighlight: "Cloud ALM configurado para S/4HANA Cloud Private Edition 2025 FPS01",
         description: [
-          "Dirección de programas de formación especializada sobre GROW with SAP, RISE with SAP y la adopción de SAP Joule.",
-          "Enfoque en arquitectura Clean Core y diseño de casos de uso prácticos para optimizar procesos de negocio con IA generativa."
+          "Configuré SAP Cloud ALM para la gestión del proyecto, estructurando fases, hitos, plazos y actividades de seguimiento.",
+          "Preparé el entorno de pruebas integrales: validé las conexiones del landscape SAP y organicé el seguimiento de ejecuciones, resultados e incidencias de los scope items de SAP S/4HANA Cloud Private Edition 2025 FPS01."
         ],
-        modules: ["SAP Joule", "BTP", "Clean Core"],
-        techStack: ["SAP Joule", "GROW with SAP", "RISE with SAP", "GenAI ERP"]
+        modules: ["Cloud ALM", "Test Management"],
+        techStack: ["SAP Cloud ALM", "RISE with SAP", "S/4HANA Cloud Private 2025 FPS01"]
+      },
+      {
+        client: "Clínica Internacional",
+        industry: "Salud",
+        period: "Jul. 2026 – Sep. 2026",
+        role: "Líder de Migración de Datos — Upgrade SAP S/4HANA",
+        impactHighlight: "4 millones de registros migrados · -80 % de tiempo en el proceso ETL con Python e IA",
+        description: [
+          "Lideré la migración de 4 millones de registros maestros y transaccionales de los módulos FI, CO, MM, SD, PM y HR con SAP Migration Cockpit, incluyendo mock loads, conciliaciones origen-destino, control de rechazos, reprocesos y cutover.",
+          "Desarrollé un pipeline ETL con Python e IA que automatizó la extracción desde los sistemas de origen y la preparación de datos para SAP Migration Cockpit, reduciendo un 80 % el tiempo del proceso ETL.",
+          "Desarrollé agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan evidencias."
+        ],
+        modules: ["Migration Cockpit", "FI/CO", "MM", "SD", "PM", "HR"],
+        techStack: ["Python", "Agentes de IA", "SAP Migration Cockpit", "SAP GUI", "Fiori"]
       },
       {
         client: "ECOSAC",
         industry: "Agroindustria",
         period: "Jun. 2026 – Jul. 2026",
-        role: "Consultor Funcional MM & PP - Upgrade y Ampliación QM",
-        impactHighlight: "Diseño y validación de puntos de inspección y trazabilidad de lotes",
+        role: "Consultor Funcional MM & PP — Upgrade y ampliación del módulo QM",
+        impactHighlight: "Integraciones QM–MM y QM–PP diseñadas y validadas",
         description: [
-          "Liderazgo de los frentes MM y PP en el marco de la ampliación de alcance hacia Quality Management (QM).",
-          "Diseño y validación de las conexiones QM–MM (inspección en entradas de mercancías, gestión de lotes, liberación de stock) y QM–PP (inspección en proceso y órdenes de producción)."
+          "Gestioné los frentes funcionales MM y PP durante el upgrade y la ampliación del alcance de SAP QM.",
+          "Diseñé y validé integraciones QM–MM (inspecciones en la entrada de mercancías, gestión de lotes y liberación de stock de calidad) y QM–PP (puntos de inspección y órdenes de producción)."
         ],
         modules: ["MM", "PP", "QM"],
-        techStack: ["SAP S/4HANA", "Gestión de Lotes", "Quality Inspection"]
+        techStack: ["SAP S/4HANA", "Gestión de Lotes", "Inspección de Calidad"]
       },
       {
         client: "Talma",
         industry: "Aviación",
         period: "May. 2026 – Jul. 2026",
-        role: "Consultor Funcional MM & SD - Upgrade y Remediación",
-        impactHighlight: "Remediación de simplification items desde release 1809 a versión 2026",
+        role: "Consultor Funcional MM — Upgrade S/4HANA y remediación",
+        impactHighlight: "Upgrade de SAP S/4HANA 1809 a SAP S/4HANA 2023",
         description: [
-          "Upgrade integral desde la release 1809 a la versión más reciente en 2026.",
-          "Análisis exhaustivo de Simplification Items, remediación de discrepancias funcionales y adaptación de procesos logísticos.",
-          "Pruebas de regresión rigurosas en flujos de compras críticas y logística aeroportuaria."
+          "Participé en el upgrade de SAP S/4HANA 1809 a SAP S/4HANA 2023, analizando el impacto de Simplification Items y la remediación de diferencias funcionales y técnicas.",
+          "Revisión de procesos y pruebas de regresión sobre procesos de MM/SD."
         ],
         modules: ["MM", "SD"],
-        techStack: ["SAP S/4HANA", "Simplification Items", "Logística Crítica"]
+        techStack: ["SAP S/4HANA 2023", "Simplification Items", "Pruebas de Regresión"]
       },
       {
-        client: "Grupo ROKYS",
+        client: "SEIDOR (Formación interna)",
+        industry: "Tecnología",
+        period: "Abr. 2026 – Jul. 2026",
+        role: "Formador en IA aplicada a SAP — SAP Joule, GROW & RISE with SAP",
+        impactHighlight: "Programas de formación sobre GROW, RISE, SAP Joule y Clean Core",
+        description: [
+          "Dirigí programas de formación sobre GROW with SAP, RISE with SAP y la integración de inteligencia artificial mediante SAP Joule.",
+          "Abordé principios de Clean Core y optimización de procesos mediante IA generativa."
+        ],
+        modules: ["SAP Joule", "Clean Core"],
+        techStack: ["SAP Joule", "GROW with SAP", "RISE with SAP", "IA Generativa"]
+      },
+      {
+        client: "Antamina",
+        industry: "Minería",
+        period: "May. 2026 – Jun. 2026",
+        role: "Consultor QA & Integración PS — Upgrade S/4HANA RISE with SAP",
+        impactHighlight: "Pruebas funcionales y de regresión de PS durante el upgrade (antes: pruebas unitarias PS, nov. 2024)",
+        description: [
+          "Realicé pruebas funcionales y de regresión de SAP PS durante el upgrade, validando procesos de planificación, presupuesto, ejecución y control de costos de proyectos.",
+          "Validé integraciones entre SAP PS y otros módulos, y gestioné scripts de prueba, incidencias y evidencias, utilizando herramientas de IA para apoyar la documentación de resultados."
+        ],
+        modules: ["PS", "QA"],
+        techStack: ["SAP S/4HANA", "RISE with SAP", "Scripts de Prueba", "IA para documentación"]
+      },
+      {
+        client: "Grupo Rokys",
         industry: "Consumo Masivo",
         period: "Abr. 2026 – May. 2026",
-        role: "Consultor Funcional FI & CO - Upgrade y Best Practices",
-        impactHighlight: "Activación de BC Sets en landscape cross-module complejo",
+        role: "Consultor Funcional FI & CO — Upgrade y Best Practices",
+        impactHighlight: "Línea base de customizing con SAP Best Practices y BC Sets",
         description: [
-          "Implementación y validación de paquetes SAP Best Practices para Finanzas y Controlling.",
-          "Activación de BC Sets para estandarización de customizing base en un landscape integrado con MM, SD, PP, QM y PM."
+          "Implementé y validé de forma individual SAP Best Practices para FI/CO y activé BC Sets para establecer la línea base de customizing en un entorno integrado con MM, SD, PP, QM y PM."
         ],
         modules: ["FI", "CO", "Best Practices"],
         techStack: ["SAP S/4HANA", "BC Sets", "SAP Best Practices"]
@@ -128,116 +166,124 @@ export const experiences: CompanyExperience[] = [
         client: "NUAM Exchange",
         industry: "Financiero",
         period: "Feb. 2026 – May. 2026",
-        role: "Consultor FI & CO - Greenfield Public Edition",
-        impactHighlight: "Integración CO-FI de alto volumen en bolsa trinacional (Perú, Chile y Colombia)",
+        role: "Trainee Finance FI & CO — Greenfield Public Edition",
+        impactHighlight: "Procesos de Perú, Chile y Colombia con alto volumen transaccional",
         description: [
-          "Diseño, ejecución y documentación de pruebas de Controlling (CO) para la integración bursátil de 3 países.",
-          "Parametrización y pruebas de centros de costos, centros de beneficio, órdenes internas y consistencia CO-FI en volumen transaccional masivo."
+          "Diseñé, ejecuté y documenté pruebas de Finance (FI y CO), con énfasis en centros de costo, órdenes internas, centros de beneficio e integración CO–FI, para procesos de Perú, Chile y Colombia con alto volumen transaccional."
         ],
-        modules: ["CO", "FI", "Public Edition"],
-        techStack: ["SAP S/4HANA Cloud Public", "Bolsa Trinacional", "Controlling"]
+        modules: ["FI", "CO"],
+        techStack: ["SAP S/4HANA Cloud Public", "Greenfield", "Controlling"]
       },
       {
         client: "MINSUR",
         industry: "Minería",
         period: "Ene. 2025 – Ene. 2026",
-        role: "Consultor MM - Migración Bluefield ECC a S/4HANA",
-        impactHighlight: "Migración selectiva con metodología SNP y gestión de calidad en Panaya",
+        role: "Trainee MM & ALM Test Management — Migración Bluefield ECC → S/4HANA",
+        impactHighlight: "Migración selectiva (Bluefield, SNP) a S/4HANA Cloud Private Edition",
         description: [
-          "Migración selectiva de SAP ECC a S/4HANA Private Edition utilizando metodología Bluefield y herramientas SNP.",
-          "Validación de datos legados, pruebas de transacciones críticas de aprovisionamiento y rediseño de flujos logísticos.",
-          "Gestión de pruebas y remediación de desarrollos Z junto al equipo técnico."
+          "Participé en la migración selectiva de SAP ECC a SAP S/4HANA Cloud Private Edition (Bluefield, SNP): ejecuté todas las pruebas de compras y logística en flujos MM, apoyé en la gestión PMO del proyecto y el transporte de desarrollos Z (Basis).",
+          "Instalé SAP Best Practices para los workshops (Explore); capacité al equipo en gestión de pruebas y defectos con SAP Cloud ALM y Panaya, y apoyé en SAP Solution Manager durante la migración."
         ],
-        modules: ["MM", "Bluefield", "SNP"],
-        techStack: ["SNP Bluefield", "Panaya", "SAP S/4HANA Private Edition", "SAP ECC"]
+        modules: ["MM", "Bluefield", "Test Management"],
+        techStack: ["SNP", "SAP Cloud ALM", "Panaya", "Solution Manager", "S/4HANA Cloud Private"]
       },
       {
         client: "STRACON",
         industry: "Minería",
         period: "Jun. 2025",
-        role: "Capacitador Especialista SAP PS",
-        impactHighlight: "Capacitación práctica y adopción de usuarios clave en gestión de proyectos",
+        role: "Capacitación SAP PS — S/4HANA Cloud Private Edition",
+        impactHighlight: "Formación a participantes en estructuras WBS, presupuestos y planificación",
         description: [
-          "Diseño y ejecución de una capacitación inmersiva sobre el módulo PS en S/4HANA Private Edition.",
-          "Talleres prácticos sobre WBS, redes, hitos y presupuestos alineados a la operación minera."
+          "Capacité a los participantes en SAP PS sobre S/4HANA Cloud Private Edition, cubriendo estructuras WBS, carga de presupuestos, planificación e integración funcional."
         ],
         modules: ["PS"],
-        techStack: ["SAP PS", "Capacitación Corporativa"]
+        techStack: ["SAP PS", "S/4HANA Cloud Private"]
       },
       {
-        client: "ECUAJUGOS",
+        client: "Ecuajugos",
         industry: "Consumo Masivo",
         period: "May. 2025",
-        role: "Consultor Best Practices & Localización México",
-        impactHighlight: "Activación de Best Practices S/4HANA Cloud Private Edition",
+        role: "Best Practices & Localización México — S/4HANA Cloud Private Edition",
+        impactHighlight: "Best Practices de Finanzas y Logística con localización fiscal de México",
         description: [
-          "Instalación y activación del paquete SAP Best Practices en Finanzas y Logística con localización fiscal mexicana.",
-          "Transferencia de conocimiento funcional y estabilización del sistema."
+          "Activé SAP Best Practices de Finanzas y Logística en S/4HANA Cloud Private Edition con localización fiscal de México y configuré manualmente SAP Extended Warehouse Management."
         ],
         modules: ["FI", "MM", "EWM"],
-        techStack: ["S/4HANA Cloud Private", "Localización México"]
+        techStack: ["S/4HANA Cloud Private", "Localización México", "SAP EWM"]
       },
       {
-        client: "SIERRA METALS & ZINSA",
+        client: "Sierra Metals & ZINSA",
         industry: "Minería",
         period: "Oct. 2024 & Feb. 2025",
-        role: "Consultor Sprint Zero & Estándares",
-        impactHighlight: "Definición de plantillas maestras y baseline arquitectónico",
+        role: "Habilitación de ambiente — Workshops Fit-to-Standard (Explore)",
+        impactHighlight: "Ambiente con SAP Best Practices y orientación a consultores trainee",
         description: [
-          "Configuración base en fase de Sprint Zero, definición de estándares funcionales y plantillas de ordenes de transporte (OT)."
+          "Lideré la habilitación del ambiente con SAP Best Practices para los workshops Fit-to-Standard (fase Explore): configuración base, estándares funcionales, plantillas de objetos técnicos y validaciones iniciales.",
+          "Orienté a consultores trainee de distintos módulos."
         ],
-        modules: ["MM", "FI", "Sprint Zero"],
-        techStack: ["SAP S/4HANA", "Sprint Zero Framework"]
+        modules: ["Best Practices", "Fit-to-Standard"],
+        techStack: ["SAP Best Practices", "SAP Activate"]
       },
       {
-        client: "INDUSTRIAS SAN MIGUEL (ISM)",
+        client: "Industrias San Miguel",
         industry: "Consumo Masivo",
         period: "Nov. 2024 – Ene. 2025",
-        role: "Consultor MM - Roll Out Regional",
-        impactHighlight: "Alineación de maestro de materiales y soporte a go-live internacional",
+        role: "Rollout módulo MM",
+        impactHighlight: "Datos maestros alineados a plantillas corporativas globales",
         description: [
-          "Rollout regional de SAP S/4HANA, pruebas funcionales de usuario, maestro de materiales y alineación con estándares globales corporativos."
+          "Participé en el rollout del módulo MM, ejecutando localización, pruebas de usuario, soporte a go-live y alineación de datos maestros a plantillas corporativas globales."
         ],
         modules: ["MM"],
-        techStack: ["SAP MM", "Rollout Regional"]
+        techStack: ["SAP MM", "Rollout", "Datos Maestros"]
       },
       {
-        client: "ZAFRANAL",
+        client: "OSINERGMIN",
+        industry: "Sector Público",
+        period: "Ago. 2024",
+        role: "Soporte productivo FI y MM — S/4HANA Cloud Private Edition",
+        impactHighlight: "Soporte en cierres contables mensuales y resolución de incidencias",
+        description: [
+          "Brindé soporte productivo en entorno S/4HANA Cloud Private Edition para FI y MM, resolución de incidencias operativas y soporte en cierres contables mensuales."
+        ],
+        modules: ["FI", "MM"],
+        techStack: ["S/4HANA Cloud Private", "Soporte Productivo"]
+      },
+      {
+        client: "Zafranal",
         industry: "Minería",
         period: "Feb. 2024 – Jul. 2024",
-        role: "Consultor FI - Primera Implementación Public Edition en Perú",
-        impactHighlight: "Pionero en la implementación de SAP S/4HANA Public Edition en Perú",
+        role: "Trainee FI — Greenfield S/4HANA Cloud Public Edition",
+        impactHighlight: "Una de las primeras implementaciones Greenfield de S/4HANA Cloud Public Edition en Perú",
         description: [
-          "Participación directa en la primera implementación de S/4HANA Public Edition a nivel nacional.",
-          "Blueprint FI (GL, Bank, AP, AR, AA), configuración con SAP CBC (Central Business Configuration) y gestión con SAP Cloud ALM.",
-          "Validaciones y sustituciones con lógica ABAP for Cloud bajo paradigma Clean Core."
+          "Configuré la línea base de FI con SAP Central Business Configuration (CBC): estructura organizativa, plan de cuentas y scope items de FI.",
+          "Diseñé y ejecuté pruebas de FI (contabilidad general, cuentas por pagar y por cobrar, activos fijos) con seguimiento en SAP Cloud ALM, y participé en validaciones y sustituciones con extensibilidad Key User y ABAP Cloud."
         ],
-        modules: ["FI", "SAP CBC", "Cloud ALM", "Clean Core"],
-        techStack: ["SAP S/4HANA Public Edition", "SAP CBC", "Cloud ALM", "ABAP for Cloud"]
+        modules: ["FI", "CBC", "Cloud ALM"],
+        techStack: ["S/4HANA Cloud Public", "SAP CBC", "SAP Cloud ALM", "ABAP Cloud"]
       }
     ]
   },
   {
-    company: "UNIVERSIDAD NACIONAL JOSÉ FAUSTINO SÁNCHEZ CARRIÓN",
-    roleTitle: "Practicante de Sistemas e Infraestructura",
+    company: "Universidad Nacional José Faustino Sánchez Carrión",
+    roleTitle: "Practicante de Sistemas",
     period: "Ene. 2022 – Mar. 2022",
-    location: "Lima, Perú",
-    summary: "Optimización de bases de datos relacionales SQL Server, ingeniería de software para portales internos y modernización de herramientas en Java, C# y .NET.",
+    location: "Perú",
+    summary:
+      "Soporte y optimización de la base de datos institucional en SQL Server y mantenimiento evolutivo de aplicaciones y del sistema de incidencias.",
     isCurrent: false,
     projects: [
       {
-        client: "UNJFSC Intranet & Core DB",
+        client: "Base de datos institucional & sistema de incidencias",
         industry: "Sector Público",
         period: "Ene. 2022 – Mar. 2022",
         role: "Practicante de Sistemas",
-        impactHighlight: "Creación del diccionario de datos de módulos core y optimización de SQL Server",
+        impactHighlight: "SQL Server (consultas y diccionario de datos) y mantenimiento evolutivo de aplicaciones",
         description: [
-          "Soporte y tuning a la base de datos institucional en SQL Server.",
-          "Desarrollo y mejora continua del sistema de gestión de incidencias en Java, C# y Visual Basic.",
-          "Elaboración del diccionario de datos integral de los módulos core institucionales."
+          "Soporte y optimización de la base de datos institucional en SQL Server (consultas y diccionario de datos).",
+          "Mantenimiento evolutivo de aplicaciones y del sistema de incidencias en Java, C# y Visual Basic."
         ],
-        modules: ["Database", "Custom Dev"],
-        techStack: ["SQL Server", "Java", "C#", ".NET", "Visual Basic"]
+        modules: ["Base de Datos", "Desarrollo"],
+        techStack: ["SQL Server", "Java", "C#", "Visual Basic"]
       }
     ]
   }

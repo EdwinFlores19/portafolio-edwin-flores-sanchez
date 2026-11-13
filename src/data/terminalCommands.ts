@@ -1,301 +1,231 @@
-export interface CommandResponse {
+﻿export interface CommandResponse {
   output: string;
   isHtml?: boolean;
 }
 
+const LINE = "══════════════════════════════════════════════════════════════════════";
+
+/**
+ * Comandos de la consola EdwinOS v2.7.0.
+ * Fuente de verdad: CV actualizado (noviembre 2026). No incluir certificaciones
+ * hasta que estén obtenidas.
+ */
 export const terminalCommands: Record<string, string | CommandResponse> = {
-  help: `Comandos disponibles en EdwinOS v2.6.0 (Entorno Ejecutivo):
-  • whoami          - Perfil ejecutivo y filosofía profesional
-  • sap             - Especialización en SAP S/4HANA & Metodología Clean Core
-  • ai              - Agentes Autónomos, Claude, Gemini, ChatGPT y Pipelines ETL
-  • projects        - Proyecto RIA (1er Lugar Capstone USIL), CapeSync y Repositorios
-  • experience      - Trayectoria en SEIDOR Consulting (+17 proyectos corporativos)
-  • certs           - Certificaciones oficiales SAP Learning, Google Cloud y Anthropic
-  • cleancore       - Filosofía de arquitectura desacoplada y reducción de TCO
-  • hire            - Caso de negocio y propuesta de valor para directores/reclutadores
-  • cv              - Resumen curricular ejecutivo de Edwin Flores
-  • contact         - Canales de contacto directo, teléfono y WhatsApp corporativo
-  • joke            - Humor corporativo inteligente sobre SAP, IA y consultoría
-  • coffee          - Protocolo de compilación de energía para Go-Lives
-  • abap            - Vistazo a la coexistencia entre código legado y Clean Core
-  • matrix          - Protocolo Enterprise Matrix (Píldora Azul vs. Píldora Roja)
-  • dance           - Cómo la disciplina artística potencia el trabajo bajo presión
-  • clear           - Limpiar la pantalla de la consola`,
+  help: `Comandos disponibles en EdwinOS v2.7.0:
+  • whoami          - Perfil profesional
+  • experience      - Trayectoria y clientes (17 intervenciones SAP)
+  • sap             - Módulos, tipos de proyecto y herramientas SAP
+  • ai              - Automatización con IA: ETL, agentes y herramientas
+  • projects        - Proyectos destacados y repositorios
+  • skills          - Dominio técnico por área
+  • education       - Formación académica
+  • cleancore       - Enfoque Clean Core
+  • hire            - Propuesta de valor para reclutadores
+  • cv              - Resumen curricular
+  • contact         - Canales de contacto
+  • joke            - Humor corporativo
+  • coffee          - Protocolo pre Go-Live
+  • abap            - ABAP y Clean Core
+  • matrix          - Píldora azul o píldora roja
+  • dance           - Danza folclórica y disciplina
+  • clear           - Limpiar la pantalla`,
 
-  cv: `══════════════════════════════════════════════════════════════════════
-CURRICULUM VITAE EJECUTIVO // EDWIN JUNIOR FLORES SANCHEZ
-══════════════════════════════════════════════════════════════════════
-• Perfil: Consultor Funcional SAP S/4HANA (MM, PS, FICO) & Ingeniero de Sistemas
-• Empresa: SEIDOR Consulting (+2 años, +17 implementaciones corporativas)
-• Formación: USIL — Egresado en Tercio Superior de Ingeniería de Sistemas
-• Hitos de Impacto:
-  - Reducción del 80% en tiempos de migración con Agentes IA y ETL Python (Clínica Internacional)
-  - 1er Lugar en Concurso Capstone de Titulación USIL (Proyecto RIA)
-  - Primera implementación nacional de SAP S/4HANA Public Edition (Zafranal)
-• Idiomas: Español (Nativo), Inglés Avanzado (Británico / PUCP)
-• Disponibilidad: Proyectos Locales e Internacionales (Presencial / Remoto / Híbrido)
+  cv: `${LINE}
+CURRICULUM VITAE // EDWIN JUNIOR FLORES SANCHEZ
+${LINE}
+• Perfil: Consultor Funcional SAP S/4HANA (FI/CO · MM · PS) | Automatización con IA
+• Experiencia: 2 años y 9 meses en SEIDOR · 17 intervenciones (Greenfield, Bluefield,
+  rollouts y upgrades; Cloud Public, Cloud Private y On-Premise)
+• Formación: Bachiller en Ingeniería de Sistemas de Información (USIL, Tercio Superior)
+• Hitos:
+  - Migración de 4 millones de registros con Migration Cockpit (Clínica Internacional)
+  - ETL con Python e IA: -80 % de tiempo del proceso
+  - Primer lugar, Concurso Capstone USIL (Jul. 2025) con el proyecto RIA
+  - Una de las primeras implementaciones Greenfield de S/4HANA Cloud Public en Perú (Zafranal)
+• Idiomas: Español (nativo) · Inglés avanzado (Británico)
+• Ubicación: Lima, Perú
 
-¿Deseas coordinar una entrevista o recibir el CV en PDF?
--> WhatsApp Directo: https://wa.me/51910193590
--> Teléfono: (+51) 910 193 590
+-> WhatsApp: https://wa.me/51910193590
 -> Correo: ejuniorfloress@gmail.com`,
 
-  whoami: `══════════════════════════════════════════════════════════════════════
+  whoami: `${LINE}
 EDWIN JUNIOR FLORES SANCHEZ
-══════════════════════════════════════════════════════════════════════
-Rol: Consultor Funcional SAP S/4HANA & Ingeniero de Sistemas de Información
-Empresa Actual: SEIDOR Consulting
-Alma Mater: Universidad San Ignacio de Loyola (USIL) — Tercio Superior
-Mención de Honor: Emprendimiento e Innovación Tecnológica
-Ubicación: Lima, Perú (UTC-5) | Disponibilidad: Presencial, Híbrido o Remoto Global
+${LINE}
+Rol: Consultor Funcional SAP S/4HANA (FI/CO · MM · PS) y Bachiller en Ingeniería de Sistemas
+Empresa actual: SEIDOR (proyectos en paralelo)
+Formación: USIL — Tercio Superior · BYU-Idaho (Applied Business Management, en curso)
+Ubicación: Lima, Perú (UTC-5)
 
-Propósito Profesional:
-"No solo configuro módulos ERP; diseño ecosistemas digitales de alto rendimiento
-donde la robustez de SAP S/4HANA se potencia con la autonomía y velocidad de la
-Inteligencia Artificial."`,
+Enfoque: llevar la robustez de SAP S/4HANA a un nivel superior de eficiencia
+con automatización: pruebas, ETL y agentes de IA para SAP GUI y Fiori.`,
 
-  sap: `══════════════════════════════════════════════════════════════════════
-ESPECIALIZACIÓN EN ARQUITECTURA & MÓDULOS SAP S/4HANA
-══════════════════════════════════════════════════════════════════════
-• SAP MM (Gestión de Materiales):
-  Especialista en flujo Procure-to-Pay, aprovisionamiento estratégico, maestros
-  de materiales, servicios, valoración de inventarios y contratos marco.
-• SAP PS (Project System):
-  Estructuración PEP/WBS, redes de grafos, control presupuestal y cálculo de costos.
-• SAP FI/CO (Finanzas & Controlling):
-  General Ledger, Cuentas por Pagar (AP), Cuentas por Cobrar (AR), Activos Fijos (AA),
-  centros de costo, centros de beneficio y validaciones BC Sets.
-• Metodología Clean Core:
-  Estrategia de extensibilidad desacoplada; reducción drástica de deuda técnica
-  y preparación para upgrades automáticos sin impacto en el negocio.
-• Tipos de Proyectos Ejecutados:
-  - Migraciones Selectivas Bluefield (herramientas SNP)
-  - Implementaciones Greenfield (SAP S/4HANA Public & Private Cloud)
-  - Rollouts corporativos y Upgrades de versión
-• Herramientas Especializadas:
-  SAP Central Business Configuration (CBC), SAP Cloud ALM, Fiori Launchpad, Panaya,
-  SAP Migration Cockpit (LTMC/MC) y Eclipse ADT.`,
+  sap: `${LINE}
+SAP S/4HANA — MÓDULOS, PROYECTOS Y HERRAMIENTAS
+${LINE}
+• Núcleo: FI/CO, MM y PS sobre Cloud Public, Cloud Private y On-Premise.
+• Integración: QM, PP, EWM, SD (básico) y Basis (transportes, rendimiento, jobs,
+  auditoría, copia de mandante).
+• Tipos de proyecto: Greenfield, migración selectiva Bluefield (SNP), rollouts y upgrades,
+  en proyectos GROW y RISE with SAP.
+• Procesos: Record-to-Report, Procure-to-Pay, control de costos de proyectos.
+• Localización fiscal: Perú y México.
+• Herramientas: Migration Cockpit, CBC, Fiori, Joule, SAP Cloud ALM, Solution Manager,
+  Panaya, Extensibilidad Key User, ABAP Cloud, Eclipse ADT.
+• Metodología: SAP Activate (Fit-to-Standard), Best Practices, Clean Core, Cutover, UAT, RICEF.`,
 
-  ai: `══════════════════════════════════════════════════════════════════════
-INGENIERÍA DE INTELIGENCIA ARTIFICIAL & AGENTES AUTÓNOMOS
-══════════════════════════════════════════════════════════════════════
-• Agentes Autónomos para Procesos ERP:
-  Desarrollo de bots y scripts en Python que operan interfaces SAP GUI y Fiori
-  con tolerancia a fallos, procesamiento semántico y validación de datos.
-• Caso de Éxito Cuantificable (Clínica Internacional & SEIDOR):
-  Reducción del 80% en los tiempos de ciclo en la migración masiva de catálogos
-  de compras y cuentas contables hacia S/4HANA Cloud.
-• Anthropic Claude:
-  Diseño de flujos avanzados de Prompt Engineering, Tool Calling y protocolos
-  Model Context Protocol (MCP) para análisis de documentación y código.
-• Google Gemini:
-  Aprovechamiento de ventanas de contexto masivo y procesamiento multimodal de
-  manuales de especificación técnica y funcional (CEDA).
-• OpenAI ChatGPT:
-  Workflows estructurados con Function Calling y pipelines de testing funcional.
-• SAP Joule:
-  Capacitador y promotor de la IA generativa nativa de SAP en escenarios de compras,
-  almacenes y analítica financiera.`,
+  ai: `${LINE}
+AUTOMATIZACIÓN CON IA APLICADA A SAP
+${LINE}
+• ETL con Python e IA (Clínica Internacional): extracción desde los sistemas de origen y
+  preparación de datos para Migration Cockpit — reducción del 80 % del tiempo del proceso.
+• Agentes de IA para SAP GUI y Fiori: automatizan pruebas y cargas de migración y
+  documentan evidencias.
+• Formación interna en SEIDOR: SAP Joule, GROW y RISE with SAP, Clean Core e IA generativa.
+• Herramientas de trabajo: Codex, Claude Code, Antigravity y MCP (Model Context Protocol).
+• Documentación de resultados de pruebas asistida por IA (Antamina).`,
 
-  projects: `══════════════════════════════════════════════════════════════════════
-PROYECTOS DESTACADOS & REPOSITORIOS (PORTAFOLIO SELECCIONADO)
-══════════════════════════════════════════════════════════════════════
-1. 🏆 RIA (Reactive Intelligent Agent) [1er Lugar Concurso Capstone USIL 2025]
-   Simulador de Serious Gaming de IA con agentes autónomos reactivos (<16ms) en
-   Unity 2D y Python. Distinción máxima por el jurado evaluador de titulación.
+  projects: `${LINE}
+PROYECTOS DESTACADOS
+${LINE}
+1. RIA (Reactive Intelligent Agent) — Primer lugar, Concurso Capstone USIL (Jul. 2025)
+   Arquitectura de agentes inteligentes reactivos para aprendizaje didáctico.
 
-2. CapeSync — Plataforma ERP de Voluntariado [Capellanía USIL & Aldea Westfalia]
-   PWA offline-first con carnet digital QR, trazabilidad de donaciones y gestión.
-   Demo activa: https://capellania-usil-voluntariado-2026.vercel.app/
+2. CapeSync — Sistema de gestión para voluntariado (Capellanía USIL)
+   Plataforma en React y PostgreSQL para el control operativo de actividades.
+   Demo: https://capellania-usil-voluntariado-2026.vercel.app/
 
-3. Suite ETL de Migración con IA [🔒 Código Privado / SEIDOR Consulting]
-   Pipeline automatizado para Clínica Internacional con 80% de reducción de tiempos.
+3. Migración de datos y ETL con IA [código privado / SEIDOR]
+   Pipeline para Clínica Internacional: 4 M de registros, -80 % de tiempo ETL.
 
-4. SportMatch Connect [TypeScript]
-   Plataforma comunitaria de emparejamiento deportivo en tiempo real.
-   GitHub: https://github.com/jojiz29/sportmatch-connect
+4. SportMatch Connect — https://github.com/jojiz29/sportmatch-connect
+5. Puka Power E-Commerce — https://github.com/EdwinFlores19/puka-power-pagweb-ecommerce
+6. Migración de MYPES con ETL de IA — https://github.com/danieliriartehub/ProyectoFinalDIAE-Grupo2
+7. MVP PrediRent 2025 — https://github.com/EdwinFlores19/MVP-PREDIRENT-2025`,
 
-5. Puka Power E-Commerce Web [TypeScript]
-   Plataforma de comercio electrónico con catálogo dinámico y checkout interactivo.
-   GitHub: https://github.com/EdwinFlores19/puka-power-pagweb-ecommerce
+  experience: `${LINE}
+TRAYECTORIA PROFESIONAL
+${LINE}
+• SEIDOR (Feb. 2024 – Actualidad) — Consultor Funcional SAP S/4HANA
+  - Actual: Universidad Andina del Cusco (PS, pruebas integrales) · Ambipar (PS & CO, rollout)
+  - Cloud ALM / RISE: PRODAC · Migración de datos: Clínica Internacional
+  - Upgrades: ECOSAC (MM/PP/QM) · Talma (1809 → 2023) · Antamina (QA PS) · Rokys (FI/CO)
+  - Greenfield: NUAM Exchange (FI/CO) · Zafranal (FI, Cloud Public)
+  - Bluefield: MINSUR (MM, SNP)
+  - Especializadas: STRACON, Ecuajugos, Sierra Metals, ZINSA, Industrias San Miguel, OSINERGMIN
 
-6. Migración de MYPES con ETL de IA [ProyectoFinalDIAE Grupo 2]
-   Transformación digital e integración analítica para microempresas peruanas.
-   GitHub: https://github.com/danieliriartehub/ProyectoFinalDIAE-Grupo2
+• UNJFSC (Ene. – Mar. 2022) — Practicante de Sistemas
+  SQL Server (consultas y diccionario de datos) y mantenimiento de aplicaciones en Java, C# y VB.`,
 
-7. MVP PrediRent 2025 — Predicción Inteligente de Rentas [JavaScript]
-   Conexión inteligente entre arrendadores e inquilinos con modelo predictivo de tasación.
-   GitHub: https://github.com/EdwinFlores19/MVP-PREDIRENT-2025`,
+  skills: `${LINE}
+DOMINIO TÉCNICO
+${LINE}
+• SAP núcleo:        S/4HANA Cloud Public/Private/On-Premise · FI & CO · MM · PS · Migration Cockpit
+                     CBC · Fiori · Joule · Key User · ABAP Cloud · ABAP · CDS · Roles y autorizaciones
+• SAP integración:   QM · PP · EWM · SD (básico) · Basis
+• Gestión y pruebas: Cloud ALM · Solution Manager · Panaya · Test Management · MS Project · Bizagi
+• Datos y código:    Python · SQL · ETL · JavaScript · React · .NET · C# · Java · agentes de IA
+• Herramientas IA:   Codex · Claude Code · Antigravity · MCP · Eclipse ADT · Git/GitHub · IntelliJ
+• Metodologías:      SAP Activate · Best Practices · Clean Core · Cutover · UAT · RICEF · Scrum/Kanban`,
 
-  experience: `══════════════════════════════════════════════════════════════════════
-TRAYECTORIA PROFESIONAL & CLIENTES CORPORATIVOS
-══════════════════════════════════════════════════════════════════════
-• SEIDOR Consulting (Feb. 2024 – Actualidad)
-  Consultor Funcional SAP S/4HANA & Automatización con IA
-  Proyectos ejecutados con éxito:
-  - Minería & Industria Pesada: Compañía Minera Antamina, Minsur (Bluefield),
-    Stracon, Minera Zafranal, Sierra Metals, Zinsa.
-  - Sector Salud & Servicios: Clínica Internacional (Reducción 80% ETL).
-  - Mercados de Capitales: NUAM Exchange (Integración de Bolsas de Santiago, Lima y Colombia).
-  - Agroindustria & Consumo: Ecosac Agrícola, Ecuajugos, Industrias San Miguel, Grupo Rokys.
-  - Logística & Sector Público: Talma Servicios Aeroportuarios, Ambipar, Osinergmin.
+  education: `${LINE}
+FORMACIÓN ACADÉMICA
+${LINE}
+• Bachiller en Ingeniería de Sistemas de Información — USIL · 2021–2026 · Tercio Superior
+• Mención en Emprendimiento e Innovación Tecnológica — USIL · 2024–2026
+• Applied Business Management (Bachelor's, en curso) — BYU-Idaho (en línea) · 2026–Actualidad
+• Inglés Avanzado — Asociación Cultural Peruano Británica (Británico) · 2026
+• Alumno de Excelencia USIL y delegado de todos los cursos`,
 
-• UNJFSC (Ene. 2022 – Mar. 2022)
-  Practicante de Sistemas — Optimización de bases de datos relacionales SQL Server
-  y módulos de reportería en Java / .NET.`,
+  cleancore: `${LINE}
+CLEAN CORE — S/4HANA
+${LINE}
+"El mejor código Z es aquel que no hace falta escribir."
 
-  certs: `══════════════════════════════════════════════════════════════════════
-BÓVEDA DE CERTIFICACIONES & RECONOCIMIENTOS OFICIALES
-══════════════════════════════════════════════════════════════════════
-1. SAP: Implementing Financial Accounting in SAP S/4HANA Cloud (Learning Journey)
-2. SAP: Implementing SAP S/4HANA Cloud Public Edition (Learning Journey)
-3. Anthropic: Claude & Enterprise Prompt Engineering
-4. Google: Google Cloud Skills Boost — Cloud Infrastructure & Generative AI
-5. USIL: Grado de Bachiller en Ingeniería de Sistemas de Información (Tercio Superior)
-6. USIL: 1er Lugar Concurso Capstone de Titulación (Julio 2025)`,
+• Extensibilidad Key User y ABAP Cloud para mantener el core estándar.
+• Menos deuda técnica: upgrades más simples (Talma 1809 → 2023, Antamina, ECOSAC).
+• Herramientas estándar (Migration Cockpit, Best Practices, BC Sets) antes que desarrollos a medida.
+• Experiencia aplicada: Zafranal (validaciones y sustituciones con Key User y ABAP Cloud).`,
 
-  cleancore: `══════════════════════════════════════════════════════════════════════
-💎 FILOSOFÍA CLEAN CORE — SAP S/4HANA
-══════════════════════════════════════════════════════════════════════
-"El mejor código Z es aquel que vive desacoplado en SAP BTP o servicios externos,
-manteniendo el Core del ERP limpio, seguro y actualizable."
+  hire: `${LINE}
+¿POR QUÉ CONTRATAR A EDWIN FLORES?
+${LINE}
+1. Perfil funcional + técnico:
+   FI/CO, MM y PS con Python, SQL y agentes de IA en un mismo consultor.
 
-Beneficios tangibles que aporto a la organización:
-1. Upgrades Continuos Sin Fricción: Actualizaciones de versión sin presupuestos
-   millonarios para corregir programas estándar modificados.
-2. Agilidad de Innovación: Facilidad para conectar Agentes de IA y pipelines modernos
-   mediante APIs OData y eventos sin comprometer la estabilidad transaccional.
-3. Menor TCO (Costo Total de Propiedad): Deuda técnica controlada desde el día uno.`,
+2. Resultados medibles:
+   - 4 M de registros migrados con Migration Cockpit
+   - -80 % de tiempo en el proceso ETL con Python e IA
 
-  hire: `══════════════════════════════════════════════════════════════════════
-CASO DE NEGOCIO: ¿POR QUÉ CONTRATAR A EDWIN FLORES?
-══════════════════════════════════════════════════════════════════════
-1. Fusión Estratégica (2 en 1):
-   Combino la visión de negocio de un Consultor Funcional SAP (MM, PS, FICO) con la
-   capacidad técnica de un Ingeniero de Sistemas (Python, Agentes IA, SQL).
-   -> Ahorro directo: No necesitas contratar un consultor y un programador por separado.
+3. Experiencia en todo el ciclo:
+   Greenfield, Bluefield, rollouts, upgrades, soporte productivo y capacitación,
+   en 9 sectores (minería, salud, aviación, bolsa de valores, consumo masivo, y más).
 
-2. Resultados Medibles con Alto Impacto:
-   Historial demostrado reduciendo tiempos operativos hasta en un 80% en proyectos
-   corporativos de alta criticidad (Clínica Internacional, SEIDOR).
+4. Colaboración:
+   Formación a usuarios y trainees, coordinación con gerentes de proyecto y referencias
+   disponibles bajo solicitud.
 
-3. Rigor Académico & Excelencia Comprobada:
-   Graduado en el Tercio Superior de la USIL y Ganador del 1er Lugar en el Concurso
-   Capstone de Titulación 2025 frente a jurados internacionales.
+-> WhatsApp: (+51) 910 193 590
+-> Correo: ejuniorfloress@gmail.com`,
 
-4. Habilidades Blandas & Liderazgo de Equipos:
-   Capacitador oficial de usuarios clave, oratoria fluida, proactividad y adaptación
-   inmediata bajo escenarios de alta presión (Go-Lives y cierres contables).
+  joke: `${LINE}
+[HUMOR CORPORATIVO // SAP & IA]
+${LINE}
+• ¿Cómo se reconoce a un consultor SAP en un Go-Live?
+  Es el único que sonríe cuando el log dice "0 errores".
 
-¿Interesado en agendar una entrevista ejecutiva?
--> WhatsApp Directo: (+51) 910 193 590
--> Correo Electrónico: ejuniorfloress@gmail.com`,
+• Un upgrade sin código Z es como un lunes sin reuniones:
+  existe, pero hay que protegerlo con Clean Core.
 
-  joke: `══════════════════════════════════════════════════════════════════════
-[ENTERPRISE HUMOR // SAP & AI EDITION]
-══════════════════════════════════════════════════════════════════════
-• ¿Por qué los Directores de Tecnología duermen tranquilos con Clean Core?
-  Porque saben que durante el próximo Upgrade a S/4HANA no habrá 200 tablas Z
-  rotas llamándolos un domingo a las 3:00 AM. ¡Clean Core es paz mental!
+• Un script tradicional falla si Fiori mueve un botón dos píxeles.
+  Un agente de IA se adapta y deja la evidencia documentada.`,
 
-• Un desarrollador novato le pregunta a un Consultor Senior:
-  — "¿Y si modificamos directo la tabla estándar en producción para apurar el Go-Live?"
-  El Consultor responde con calma:
-  — "Prefiero documentar 80 especificaciones funcionales que explicarle al auditor
-     externo por qué desapareció el inventario valorizado."
+  coffee: `${LINE}
+[PROTOCOLO PRE GO-LIVE]
+${LINE}
+Estado: HTTP 200 OK — Café servido.
 
-• La diferencia entre un script tradicional y un Agente de IA en SAP GUI:
-  El script tradicional colapsa si Fiori cambia un botón de lugar por 2 píxeles.
-  El Agente de IA se adapta semánticamente, procesa el lote de compras y te envía
-  un resumen ejecutivo por WhatsApp antes del café matutino.`,
+Combustible recomendado para:
+✓ Cierres contables
+✓ Mock loads y cutover
+✓ Sesiones de pruebas integrales
+✓ Ajustes de último minuto antes del Go-Live`,
 
-  broma: `══════════════════════════════════════════════════════════════════════
-[ENTERPRISE HUMOR // SAP & AI EDITION]
-══════════════════════════════════════════════════════════════════════
-• ¿Por qué un consultor SAP nunca juega a las escondidas?
-  Porque con SNP Bluefield y Landscape Transformation, ¡ninguna inconsistencia
-  queda oculta por mucho tiempo!
-
-• Definición de 'Automatización con IA' según Edwin Flores:
-  "No es reemplazar al consultor; es darle un pipeline en Python para que termine
-  en 15 minutos lo que antes costaba 3 días de dolorosas hojas de cálculo manuales."`,
-
-  coffee: `══════════════════════════════════════════════════════════════════════
-[☕ PROTOCOLO EJECUTIVO DE CAFÉ CORPORATIVO]
-══════════════════════════════════════════════════════════════════════
-Estado del servicio: HTTP 200 OK — Infusión de grano arábica completada.
-
-Combustible corporativo certificado para:
-✓ Cierres de mes contables sin desviaciones presupuestarias
-✓ Migraciones de datos masivas sin downtime operativo
-✓ Despliegue de Agentes Autónomos con Model Context Protocol (MCP)
-✓ Sesiones de arquitectura estratégica con stakeholders`,
-
-  abap: `══════════════════════════════════════════════════════════════════════
-[💻 ABAP & ENTERPRISE CODE COEXISTENCE]
-══════════════════════════════════════════════════════════════════════
-SELECT SINGLE * 
-  FROM t_consultores 
-  INTO @DATA(ls_edwin) 
-  WHERE nombre = 'EDWIN FLORES' 
+  abap: `${LINE}
+[ABAP & CLEAN CORE]
+${LINE}
+SELECT SINGLE * FROM t_consultores
+  INTO @DATA(ls_edwin)
+  WHERE nombre = 'EDWIN FLORES'
     AND clean_core_ready = 'X'.
 
 IF sy-subrc = 0.
-  WRITE: / 'Diagnóstico: Consultor que comprende la lógica transaccional de ABAP,'.
-  WRITE: / 'pero construye el futuro desacoplado con Python, REST APIs y Agentes IA.'.
+  WRITE: / 'Entiende la lógica transaccional de ABAP y construye'.
+  WRITE: / 'el futuro desacoplado: ABAP Cloud, Python y agentes de IA.'.
 ENDIF.`,
 
-  matrix: `══════════════════════════════════════════════════════════════════════
-[🕶️ PROTOCOLO ENTERPRISE MATRIX]
-══════════════════════════════════════════════════════════════════════
-"La píldora azul: Sigues cargando manualmente plantillas Excel de 50,000 filas
- y cruzando los dedos en cada Go-Live.
+  matrix: `${LINE}
+[PÍLDORA AZUL O PÍLDORA ROJA]
+${LINE}
+Píldora azul: cargas manuales de Excel y el Go-Live con los dedos cruzados.
+Píldora roja: ETL con Python e IA, conciliaciones controladas y evidencia documentada.
 
- La píldora roja: Trabajas con Edwin Flores y despliegas un pipeline de IA
- autónomo que valida, limpia y migra tus datos con 80% menos tiempo."
+La elección es tuya.`,
 
-La elección es tuya.
-[ESTATUS: SISTEMA LISTO PARA SU SIGUIENTE DESAFÍO CORPORATIVO]`,
+  dance: `${LINE}
+[DANZA FOLCLÓRICA & DISCIPLINA]
+${LINE}
+Elenco de danzas folclóricas de la USIL:
+1. Sincronía: si un bailarín pierde el compás, la coreografía falla; en un Go-Live pasa igual.
+2. Temple: presentarse ante público forja serenidad bajo presión.
+3. Identidad: orgullo por la cultura peruana y por el trabajo en equipo.`,
 
-  dance: `══════════════════════════════════════════════════════════════════════
-[🎭 CULTURA, DISCIPLINA & ARTE ESCÉNICO]
-══════════════════════════════════════════════════════════════════════
-¿Cómo complementa la danza folclórica (Elenco USIL) la consultoría SAP?
-1. Sincronización Milimétrica: En el escenario, si un bailarín pierde el compás,
-   la coreografía falla. En un Go-Live de ERP, la sincronía entre áreas es igual de crítica.
-2. Resistencia y Serenidad: Presentarse ante teatros llenos forja el temple necesario
-   para liderar comités de crisis y decisiones técnicas bajo alta presión.
-3. Identidad y Orgullo: Pasión por las raíces culturales peruanas y la excelencia colectiva.`,
-
-  salary: `══════════════════════════════════════════════════════════════════════
-[💼 RETORNO DE INVERSIÓN (ROI) DE LA CONTRATACIÓN]
-══════════════════════════════════════════════════════════════════════
-La propuesta económica de Edwin Flores está fundamentada en valor tangible:
-• Ahorro de cientos de horas hombre mediante automatización y agentes de IA.
-• Mitigación de riesgos de parada operativa en migraciones selectivas.
-• Versatilidad funcional (MM, PS, FICO) + técnica (Python, Clean Core, APIs).
-
-¿Deseas evaluar una propuesta a la medida de tu organización?
--> Escribe 'contact' o conversa directamente por WhatsApp: (+51) 910 193 590`,
-
-  salario: `══════════════════════════════════════════════════════════════════════
-[💼 RETORNO DE INVERSIÓN (ROI) DE LA CONTRATACIÓN]
-══════════════════════════════════════════════════════════════════════
-La propuesta económica de Edwin Flores está fundamentada en valor tangible:
-• Ahorro de cientos de horas hombre mediante automatización y agentes de IA.
-• Mitigación de riesgos de parada operativa en migraciones selectivas.
-• Versatilidad funcional (MM, PS, FICO) + técnica (Python, Clean Core, APIs).
-
-¿Deseas evaluar una propuesta a la medida de tu organización?
--> Escribe 'contact' o conversa directamente por WhatsApp: (+51) 910 193 590`,
-
-  contact: `══════════════════════════════════════════════════════════════════════
-CANALES DE CONTACTO DIRECTO & REUNIONES EJECUTIVAS
-══════════════════════════════════════════════════════════════════════
-• Teléfono / WhatsApp: (+51) 910 193 590
-  Enlace directo: https://wa.me/51910193590
-• Correo Electrónico: ejuniorfloress@gmail.com
+  contact: `${LINE}
+CONTACTO
+${LINE}
+• WhatsApp / Teléfono: (+51) 910 193 590 — https://wa.me/51910193590
+• Correo: ejuniorfloress@gmail.com
 • LinkedIn: https://www.linkedin.com/in/edwin-junior-flores-sanchez
 • GitHub: https://github.com/EdwinFlores19
-• Ubicación: Lima, Perú (UTC-5) | Disponibilidad para viajes y proyectos globales`
+• Ubicación: Lima, Perú (UTC-5)
+• Referencias profesionales disponibles bajo solicitud.`
 };

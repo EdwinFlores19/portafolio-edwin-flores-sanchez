@@ -1,71 +1,56 @@
 ---
-// TechStackMatrix.astro - High-Tech Skills & Capabilities Radar Grid
+// TechStackMatrix.astro - Skills grouped by area (source of truth: CV)
 import { skillCategories } from '../data/skills';
+
+const accent = {
+  cyan: { dot: 'bg-cyan-400', hi: 'bg-cyan-500/15 text-cyan-200 border-cyan-400/50', tag: 'text-cyan-300' },
+  purple: { dot: 'bg-purple-400', hi: 'bg-purple-500/15 text-purple-200 border-purple-400/50', tag: 'text-purple-300' },
+  amber: { dot: 'bg-amber-400', hi: 'bg-amber-500/15 text-amber-200 border-amber-400/50', tag: 'text-amber-300' },
+  emerald: { dot: 'bg-emerald-400', hi: 'bg-emerald-500/15 text-emerald-200 border-emerald-400/50', tag: 'text-emerald-300' }
+} as const;
 ---
 
-<section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden">
+<section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden" aria-labelledby="skills-title">
   <div class="max-w-7xl mx-auto space-y-12">
-    
-    <!-- Section Header -->
+
     <div class="text-center space-y-4 max-w-3xl mx-auto">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-cyan-500/40 text-cyan-300 text-xs font-mono tracking-widest uppercase shadow-neon-cyan/20">
         <span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span>
-        <span>Caja de Herramientas Técnicas</span>
+        <span>Dominio Técnico</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-display text-white tracking-tight">
-        Matriz de <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-amber-400">Dominio Técnico</span>
+      <h2 id="skills-title" class="text-3xl sm:text-4xl md:text-5xl font-black font-display text-white tracking-tight">
+        Stack <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-300 to-amber-400">Funcional &amp; Técnico</span>
       </h2>
       <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
-        Equilibrio de alto calibre entre la profundidad funcional del ecosistema ERP de SAP y el desarrollo avanzado de software, automatización e IA generativa.
+        Profundidad funcional en SAP S/4HANA (FI/CO, MM, PS) combinada con Python, datos y agentes de IA. Los módulos y herramientas listados provienen de proyectos reales de la sección de experiencia.
       </p>
     </div>
 
-    <!-- Categories Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-      {skillCategories.map(cat => (
-        <div class="glass-panel rounded-3xl p-5 sm:p-7 lg:p-8 border border-white/10 hover:border-cyan-500/40 transition-all duration-300 space-y-6">
-          
-          <div class="border-b border-white/10 pb-4">
-            <h3 class="text-xl sm:text-2xl font-black text-white font-display flex items-center gap-2.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>
-              {cat.title}
-            </h3>
-            <p class="text-xs sm:text-sm text-slate-300 font-mono mt-1 font-medium">{cat.subtitle}</p>
-          </div>
-
-          <!-- Skills List with Interactive Progress Meters -->
-          <div class="space-y-4">
-            {cat.skills.map(s => (
-              <div class="space-y-2 group">
-                <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs sm:text-sm font-mono">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-slate-100 group-hover:text-cyan-300 transition-colors font-semibold">
-                      {s.name}
-                    </span>
-                    {s.tag && (
-                      <span class="text-[10px] sm:text-xs px-2 sm:px-2.5 py-0.5 rounded-md bg-cyan-950/80 text-cyan-300 border border-cyan-800/60 font-bold shrink-0">
-                        {s.tag}
-                      </span>
-                    )}
-                  </div>
-                  <span class="text-cyan-400 group-hover:text-white transition-colors font-black shrink-0 ml-auto">
-                    {s.level}%
-                  </span>
-                </div>
-
-                <!-- Custom Progress Bar -->
-                <div class="h-2.5 w-full rounded-full bg-slate-900 border border-white/10 overflow-hidden p-[1px]">
-                  <div
-                    class="h-full rounded-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 transition-all duration-1000 group-hover:from-cyan-400 group-hover:to-pink-400"
-                    style={`width: ${s.level}%;`}
-                  ></div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      ))}
+      {skillCategories.map(cat => {
+        const a = accent[cat.accent];
+        return (
+          <article class="glass-panel rounded-3xl p-5 sm:p-7 border border-white/10 hover:border-cyan-500/40 transition-colors duration-300 space-y-5">
+            <header class="border-b border-white/10 pb-4">
+              <h3 class="text-xl sm:text-2xl font-black text-white font-display flex items-center gap-2.5">
+                <span class={`w-2.5 h-2.5 rounded-full ${a.dot}`} aria-hidden="true"></span>
+                {cat.title}
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-300 font-mono mt-1 font-medium">{cat.subtitle}</p>
+            </header>
+            <ul class="flex flex-wrap gap-2" role="list">
+              {cat.skills.map(s => (
+                <li class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-mono font-semibold ${
+                  s.highlight ? a.hi : 'bg-white/5 text-slate-200 border-white/10'
+                }`}>
+                  <span>{s.name}</span>
+                  {s.tag && <span class={`text-[10px] sm:text-xs font-bold ${a.tag}`}>· {s.tag}</span>}
+                </li>
+              ))}
+            </ul>
+          </article>
+        );
+      })}
     </div>
 
   </div>

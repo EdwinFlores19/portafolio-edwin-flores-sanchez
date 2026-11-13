@@ -1,4 +1,4 @@
----
+﻿---
 // ContactSection.astro - High-Conversion Futuristic Contact Hub
 import { profile } from '../data/profile';
 ---
@@ -87,14 +87,21 @@ import { profile } from '../data/profile';
           </div>
         </a>
 
-        <!-- Professional Reference Badge -->
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-purple-500/40 space-y-2.5 font-mono">
+        <!-- Professional References (contact details shared on request) -->
+        <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-purple-500/40 space-y-3 font-mono">
           <div class="flex items-center gap-2 text-purple-300 font-bold uppercase text-xs">
-            <span>📋</span> Referencia Profesional Directa
+            <span aria-hidden="true">📋</span> Referencias Profesionales
           </div>
-          <div class="text-white text-base font-bold">{profile.references[0].name}</div>
-          <div class="text-slate-300 text-xs sm:text-sm">{profile.references[0].role} • {profile.references[0].company}</div>
-          <div class="text-cyan-400 font-bold text-sm">{profile.references[0].phone}</div>
+          <ul class="space-y-3">
+            {profile.references.map(ref => (
+              <li>
+                <div class="text-white text-base font-bold">{ref.name}</div>
+                <div class="text-slate-300 text-xs sm:text-sm">{ref.role} • {ref.company}</div>
+                <div class="text-cyan-300 text-xs">Proyectos: {ref.projects}</div>
+              </li>
+            ))}
+          </ul>
+          <p class="text-slate-400 text-xs border-t border-white/10 pt-3">Datos de contacto disponibles bajo solicitud.</p>
         </div>
 
       </div>
@@ -179,7 +186,7 @@ import { profile } from '../data/profile';
           </div>
 
           <p class="text-xs font-mono text-slate-300 text-center pt-1">
-            🔒 Despacho cifrado directo a <strong class="text-cyan-300">ejuniorfloress@gmail.com</strong> o <strong class="text-emerald-300">WhatsApp</strong>
+            🔒 Envío directo a <strong class="text-cyan-300">ejuniorfloress@gmail.com</strong> o <strong class="text-emerald-300">WhatsApp</strong>
           </p>
         </form>
 

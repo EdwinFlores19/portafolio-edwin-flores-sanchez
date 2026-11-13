@@ -1,0 +1,43 @@
+---
+// EducationSection.astro - Formación académica (source of truth: CV)
+import { profile } from '../data/profile';
+---
+
+<section id="formacion" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden" aria-labelledby="education-title">
+  <div class="max-w-7xl mx-auto space-y-12">
+
+    <div class="text-center space-y-4 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-cyan-500/40 text-cyan-300 text-xs font-mono tracking-widest uppercase shadow-neon-cyan/20">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Formación Académica</span>
+      </div>
+      <h2 id="education-title" class="text-3xl sm:text-4xl md:text-5xl font-black font-display text-white tracking-tight">
+        Base <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-300 to-purple-400">Académica</span>
+      </h2>
+      <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
+        Ingeniería de Sistemas de Información en el tercio superior, mención en innovación tecnológica y formación continua en gestión de negocios e inglés avanzado.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+      {profile.education.map(item => (
+        <article class="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-7 border border-white/10 hover:border-cyan-400/50 transition-colors duration-300 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class={`px-3.5 py-1.5 rounded-full text-xs font-mono font-black uppercase tracking-wider border ${
+              item.status === 'in-progress'
+                ? 'bg-amber-500/20 text-amber-300 border-amber-400/50'
+                : 'bg-emerald-500/20 text-emerald-300 border-emerald-400/50'
+            }`}>
+              {item.badge}
+            </span>
+            <span class="text-xs font-mono text-slate-300 font-semibold">{item.period}</span>
+          </div>
+          <h3 class="text-xl font-black text-white font-display leading-snug">{item.degree}</h3>
+          <p class="text-sm font-mono text-cyan-300 font-semibold">{item.institution}</p>
+          <p class="text-sm text-slate-200 leading-relaxed">{item.detail}</p>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>

@@ -1,4 +1,4 @@
-export interface Project {
+﻿export interface Project {
   id: string;
   title: string;
   category: 'Flagship' | 'Social ERP' | 'SAP & AI' | 'Fullstack' | 'Data Science' | 'E-Commerce';
@@ -23,23 +23,22 @@ export const flagshipProject: Project = {
   id: "ria-project",
   title: "RIA: Reactive Intelligent Agent",
   category: "Flagship",
-  tagline: "Serious Gaming para Educación en Inteligencia Artificial",
-  awardBadge: "🏆 1er Lugar — Concurso Capstone USIL 2025",
-  description: "Simulador lúdico y formativo desarrollado para democratizar el aprendizaje de Inteligencia Artificial en niños y jóvenes. El sistema implementa una arquitectura de agentes reactivos autónomos con algoritmos de aprendizaje supervisado, capaz de razonar y tomar decisiones adaptativas en tiempo real en función de datasets dinámicos provistos por el usuario.",
+  tagline: "Arquitectura de agentes inteligentes reactivos para aprendizaje didáctico",
+  awardBadge: "🏆 Primer lugar — Concurso Capstone USIL (Jul. 2025)",
+  description: "Simulador lúdico y formativo desarrollado para democratizar el aprendizaje de Inteligencia Artificial en niños y jóvenes. El sistema implementa una arquitectura de agentes reactivos autónomos con algoritmos de aprendizaje supervisado, capaz de tomar decisiones adaptativas a partir de datasets dinámicos provistos por el usuario.",
   features: [
-    "Arquitectura de Agentes Autónomos Reactivos con toma de decisiones estocásticas y guiadas en <16ms.",
+    "Arquitectura de agentes inteligentes reactivos para aprendizaje didáctico.",
     "Entrenamiento pedagógico de modelos supervisados mediante dinámicas interactivas de Serious Gaming.",
     "Diseño modular que desacopla la capa de lógica del simulador respecto al motor gráfico 2D en Unity.",
-    "Galardonado con el 1er lugar entre proyectos de titulación e ingeniería por excelencia técnica e innovación."
+    "Primer lugar en el Concurso Capstone USIL (julio de 2025)."
   ],
   image: "/assets/ria.jpg",
   demoUrl: "https://edwinflores19.github.io/PORTAFOLIO-EDWIN-FLORES-2025-2/#ria-project",
-  videoUrl: "https://edwinflores19.github.io/PORTAFOLIO-EDWIN-FLORES-2025-2/URL_VIDEO",
   techStack: ["Unity 2D", "C#", "Python", "Reactive AI Agents", "Supervised Learning", "Game Engine Architecture"],
   metrics: [
     { label: "Puesto Concurso", value: "1er Lugar" },
-    { label: "Tiempo de Respuesta", value: "< 16ms" },
-    { label: "Impacto Pedagógico", value: "100% Lúdico" }
+    { label: "Edición", value: "Capstone USIL 2025" },
+    { label: "Enfoque", value: "Agentes Reactivos" }
   ],
   featured: true
 };
@@ -51,7 +50,7 @@ export const projects: Project[] = [
     title: "CapeSync — Plataforma de Voluntariado & ERP",
     category: "Social ERP",
     tagline: "Capellanía Universidad San Ignacio de Loyola (Aldea Westfalia)",
-    awardBadge: "❤️ Impacto Social Real en Producción",
+    awardBadge: "❤️ Impacto social — Capellanía USIL",
     description: "Plataforma integral web progresiva (PWA offline-first) desarrollada para la gestión operativa, logística y de campo de la red solidaria de la Capellanía USIL. Integra portal de voluntarios con carnet digital QR dinámico, convocatorias comunitarias, portal de coordinadores y módulo ERP para control de inventario de donaciones y presupuesto.",
     features: [
       "Carnet Digital con QR dinámico para acreditación inmediata de horas de servicio.",
@@ -62,11 +61,11 @@ export const projects: Project[] = [
     image: "/assets/voluntariado.jpg",
     logo: "/assets/vamos-logo.jpg",
     demoUrl: "https://capellania-usil-voluntariado-2026.vercel.app/",
-    techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PWA Offline", "ERP Inventory", "Vercel"],
+    techStack: ["React", "PostgreSQL", "PWA", "Vercel"],
     metrics: [
-      { label: "Voluntarios Activos", value: "+300" },
-      { label: "Horas de Servicio", value: "+1,200 hrs" },
-      { label: "Transparencia Donaciones", value: "100%" }
+      { label: "Tipo", value: "Plataforma Web" },
+      { label: "Stack Base", value: "React · PostgreSQL" },
+      { label: "Estado", value: "Demo en vivo" }
     ],
     featured: true
   },
@@ -74,22 +73,22 @@ export const projects: Project[] = [
     id: "sap-ai-pipeline",
     title: "Plantillas de Migración de Data & Suite ETL con IA",
     category: "SAP & AI",
-    tagline: "Automatización de Carga Masiva y Upgrades para Clínica Internacional & SEIDOR",
-    awardBadge: "⚡ Reducción del 80% de Tiempos",
+    tagline: "Migración de datos y automatización con Python e IA — Upgrade S/4HANA, Clínica Internacional",
+    awardBadge: "⚡ -80 % de tiempo en el proceso ETL",
     isPrivateCode: true,
     privateCodeBadge: "🔒 Código Privado / Enterprise Protected",
-    description: "Conjunto corporativo de aceleradores y pipelines ETL desarrollados en Python potenciados con IA para la extracción, limpieza semántica, homologación y carga masiva de datos maestros y transaccionales hacia SAP S/4HANA Private Edition. Incorpora agentes autónomos que operan SAP GUI y Fiori de manera desatendida.",
+    description: "Pipeline ETL desarrollado en Python con IA para automatizar la extracción desde los sistemas de origen y la preparación de datos para SAP Migration Cockpit durante el upgrade de S/4HANA de Clínica Internacional. Incluye agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan evidencias.",
     features: [
-      "Pipeline ETL inteligente en Python con validación anticipada contra reglas de customizing SAP.",
-      "Agentes de IA autónomos que ejecutan transacciones de carga, recolectan evidencias y generan actas funcionales.",
-      "Gestión de cutovers masivos con mock loads automatizados y balance de saldos origen-destino.",
-      "Arquitectura diseñada bajo principios Clean Core para garantizar cero impacto en el núcleo ERP."
+      "Pipeline ETL en Python e IA: extracción desde los sistemas de origen y preparación de datos para Migration Cockpit.",
+      "Agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan evidencias.",
+      "Migración de 4 millones de registros de FI, CO, MM, SD, PM y HR: mock loads, conciliaciones origen-destino, control de rechazos, reprocesos y cutover.",
+      "Carga mediante SAP Migration Cockpit, herramienta estándar alineada con Clean Core."
     ],
-    techStack: ["Python", "SAP S/4HANA", "SAP Migration Cockpit", "SAP GUI Scripting", "Clean Core", "Fiori UI5"],
+    techStack: ["Python", "IA", "SAP S/4HANA", "SAP Migration Cockpit", "SAP GUI", "Fiori"],
     metrics: [
-      { label: "Reducción de Tiempo", value: "80%" },
-      { label: "Registros Procesados", value: "+2.5M" },
-      { label: "Tasa de Rechazo", value: "< 0.3%" }
+      { label: "Reducción ETL", value: "-80 %" },
+      { label: "Registros Migrados", value: "4 M" },
+      { label: "Módulos", value: "FI·CO·MM·SD·PM·HR" }
     ],
     featured: true
   },
@@ -133,7 +132,7 @@ export const projects: Project[] = [
     metrics: [
       { label: "Diseño", value: "100% Responsive" },
       { label: "Tipado", value: "Strict TypeScript" },
-      { label: "Carga", value: "< 1s" }
+      { label: "Estado", value: "Código abierto" }
     ],
     featured: true
   },

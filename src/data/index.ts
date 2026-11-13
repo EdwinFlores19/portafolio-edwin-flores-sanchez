@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Database & Data Access Layer (Repository Pattern)
  * Centraliza y normaliza todos los contratos de datos, entidades y métodos de consulta.
  * Diseñado para facilitar la escalabilidad, mantenimiento y actualizaciones continuas del portafolio.
@@ -8,7 +8,6 @@ export * from './profile';
 export * from './projects';
 export * from './experience';
 export * from './skills';
-export * from './certifications';
 export * from './humanSide';
 export * from './terminalCommands';
 
@@ -16,7 +15,6 @@ import { profile, type ProfileData } from './profile';
 import { projects, flagshipProject, type Project } from './projects';
 import { experiences, type CompanyExperience, type ClientProject } from './experience';
 import { skillCategories, type SkillCategory, type SkillItem } from './skills';
-import { certifications, type Certification } from './certifications';
 import { humanSideItems, type HumanSideItem } from './humanSide';
 
 /**
@@ -83,17 +81,6 @@ export function getHighlightedSkills(): SkillItem[] {
     }
   }
   return all;
-}
-
-/**
- * Consulta de certificaciones
- */
-export function getAllCertifications(): Certification[] {
-  return certifications;
-}
-
-export function getCertificationsByIssuer(issuer: Certification['issuer']): Certification[] {
-  return certifications.filter(c => c.issuer === issuer);
 }
 
 /**

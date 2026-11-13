@@ -1,4 +1,4 @@
----
+﻿---
 // Layout.astro - Main Cyberpunk Layout with SEO, OpenGraph and Meta tags
 import '../styles/global.css';
 import { profile } from '../data/profile';
@@ -10,11 +10,13 @@ interface Props {
 }
 
 const {
-  title = `${profile.fullName} | Consultor SAP S/4HANA & Especialista en IA`,
-  description = profile.pitch
+  title = `${profile.fullName} | Consultor SAP S/4HANA (FI/CO · MM · PS) & Automatización con IA`,
+  description = 'Consultor Funcional SAP S/4HANA (FI/CO, MM, PS) con 17 intervenciones en Greenfield, Bluefield, rollouts y upgrades. Automatización de ETL y pruebas con Python e IA. Lima, Perú.'
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://edwinflores19.github.io');
+const siteOrigin = Astro.site || new URL('https://edwinflores19.github.io');
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
+const siteRoot = canonicalURL.toString();
 const faviconUrl = getAssetUrl('/favicon.svg');
 const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'https://edwinflores19.github.io').toString();
 ---
@@ -34,7 +36,7 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
     <meta name="title" content={title} />
     <meta name="description" content={description} />
     <meta name="author" content={profile.fullName} />
-    <meta name="keywords" content="Edwin Flores, Edwin Flores Sanchez, Consultor SAP, SAP S/4HANA, SAP MM, SAP PS, SAP FICO, Clean Core, Inteligencia Artificial, Agentes IA, Claude Anthropic, Python, SEIDOR, USIL" />
+    <meta name="keywords" content="Edwin Flores, Edwin Flores Sanchez, Consultor SAP, SAP S/4HANA, SAP FI CO, SAP MM, SAP PS, Migration Cockpit, SAP Cloud ALM, Clean Core, Python ETL, Agentes de IA, SEIDOR, Lima Perú" />
 
     <!-- High-Performance Typography Preconnects (Eliminates CSSOM Blocking & Layout Shifts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,11 +45,14 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
 
     <!-- Cybersecurity & Privacy Meta Tags -->
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me mailto:" />
+    <meta name="color-scheme" content="dark" />
 
     <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${profile.fullName} | Portafolio`} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:image:alt" content={`${profile.fullName} - Consultor SAP S/4HANA`} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -66,7 +71,7 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
       "@graph": [
         {
           "@type": "Person",
-          "@id": "https://edwinflores19.github.io/#person",
+          "@id": `${siteRoot}#person`,
           "name": profile.fullName,
           "alternateName": profile.name,
           "jobTitle": profile.title,
@@ -86,8 +91,10 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
             "SAP MM (Materials Management)",
             "SAP PS (Project System)",
             "SAP FI/CO (Finance & Controlling)",
+            "SAP Migration Cockpit",
+            "SAP Cloud ALM",
             "Clean Core Architecture",
-            "Autonomous AI Agents",
+            "AI Agents for SAP GUI and Fiori",
             "Python",
             "Model Context Protocol (MCP)",
             "Enterprise Data Migration",
@@ -97,7 +104,9 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
             "1er Lugar Concurso Capstone USIL 2025 (Proyecto RIA)",
             "Tercio Superior Ingeniería de Sistemas de Información USIL"
           ],
-          "url": "https://edwinflores19.github.io",
+          "url": siteRoot,
+          "knowsLanguage": ["es", "en"],
+          "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" },
           "sameAs": [
             profile.linkedin,
             profile.github
@@ -105,11 +114,11 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
         },
         {
           "@type": "WebSite",
-          "@id": "https://edwinflores19.github.io/#website",
-          "url": "https://edwinflores19.github.io",
+          "@id": `${siteRoot}#website`,
+          "url": siteRoot,
           "name": `${profile.fullName} | Portfolio`,
           "author": {
-            "@id": "https://edwinflores19.github.io/#person"
+            "@id": `${siteRoot}#person`
           },
           "inLanguage": "es"
         }

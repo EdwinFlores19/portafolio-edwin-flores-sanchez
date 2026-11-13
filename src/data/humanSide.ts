@@ -1,4 +1,4 @@
-export interface HumanSideItem {
+﻿export interface HumanSideItem {
   id: string;
   title: string;
   subtitle: string;
@@ -43,11 +43,11 @@ export const humanSideItems: HumanSideItem[] = [
     title: "Liderazgo & Mentoría SAP",
     subtitle: "Multiplicando el conocimiento en el ecosistema empresarial",
     category: "Mentoría",
-    description: "Capacitador oficial de usuarios clave en proyectos mineros (STRACON, Antamina) e instructor de trainees en consultoría. Enseñar conceptos complejos como estructuras PEP/WBS, Clean Core y parametrizaciones de MM con un enfoque claro y pedagógico.",
+    description: "Capacitación en SAP PS para STRACON (S/4HANA Cloud Private Edition), formador interno en SEIDOR sobre SAP Joule, GROW y RISE with SAP, e instructor de un trainee en SAP FI & CO: navegación, datos maestros, procesos, migración y ciclo de vida de proyectos.",
     highlights: [
-      "Capacitación de usuarios clave para adopción sin fricción en S/4HANA Private Edition.",
-      "Mentoría técnica a nuevos talentos en navegación SAP GUI, Fiori y migración.",
-      "Facilitador de talleres de IA y adopción de SAP Joule."
+      "Capacitación de participantes en SAP PS: estructuras WBS, presupuestos, planificación e integración funcional (STRACON).",
+      "Mentoría a un trainee en navegación SAP, datos maestros, procesos y flujos del módulo financiero y de costos.",
+      "Formador en IA aplicada a SAP: SAP Joule, Clean Core y optimización de procesos con IA generativa."
     ],
     quote: "El verdadero dominio de un sistema se demuestra en la capacidad de hacerlo comprensible para los demás."
   }

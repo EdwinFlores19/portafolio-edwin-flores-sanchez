@@ -24,22 +24,22 @@ import { getAssetUrl } from '../utils/assets';
 
       <!-- Filter Buttons (Smooth Horizontal Scroll on Mobile, Full Row on Tablet/Desktop) -->
       <div class="flex items-center gap-2 font-mono text-xs sm:text-sm overflow-x-auto no-scrollbar pb-1 max-w-full flex-nowrap md:flex-wrap" id="project-filters">
-        <button data-filter="all" class="filter-btn active shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-bold shadow-neon-cyan transition-all">
+        <button data-filter="all" class="filter-btn active shrink-0 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-bold shadow-neon-cyan transition-all">
           Todos ({projects.length})
         </button>
-        <button data-filter="Social ERP" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-cyan-400/50 transition-all font-semibold">
+        <button data-filter="Social ERP" class="filter-btn shrink-0 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-cyan-400/50 transition-all font-semibold">
           ❤️ Voluntariado
         </button>
-        <button data-filter="SAP & AI" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-purple-400/50 transition-all font-semibold">
+        <button data-filter="SAP & AI" class="filter-btn shrink-0 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-purple-400/50 transition-all font-semibold">
           ⚡ SAP & IA
         </button>
-        <button data-filter="Fullstack" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-emerald-400/50 transition-all font-semibold">
+        <button data-filter="Fullstack" class="filter-btn shrink-0 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-emerald-400/50 transition-all font-semibold">
           🌐 Fullstack
         </button>
-        <button data-filter="Data Science" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-amber-400/50 transition-all font-semibold">
+        <button data-filter="Data Science" class="filter-btn shrink-0 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-amber-400/50 transition-all font-semibold">
           📊 Data & ML
         </button>
-        <button data-filter="E-Commerce" class="filter-btn shrink-0 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-cyan-400/50 transition-all font-semibold">
+        <button data-filter="E-Commerce" class="filter-btn shrink-0 min-h-[44px] px-3.5 sm:px-4 py-2.5 rounded-xl glass-panel text-slate-200 hover:text-white hover:border-cyan-400/50 transition-all font-semibold">
           🛍️ E-Commerce
         </button>
       </div>
@@ -62,7 +62,7 @@ import { getAssetUrl } from '../utils/assets';
           
           <div class="absolute top-4 left-4">
             <span class="px-4 py-1.5 rounded-full text-xs font-mono font-black bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-lg shadow-amber-500/40 flex items-center gap-2 uppercase tracking-wider">
-              <span>🏆</span> {flagshipProject.awardBadge}
+              {flagshipProject.awardBadge}
             </span>
           </div>
 
@@ -115,14 +115,14 @@ import { getAssetUrl } from '../utils/assets';
                 href={flagshipProject.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full sm:w-auto justify-center px-6 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 hover:bg-white transition-all duration-200 shadow-neon-gold flex items-center gap-2"
+                class="w-full sm:w-auto min-h-[44px] justify-center px-6 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold bg-amber-400 text-slate-950 hover:bg-white transition-all duration-200 shadow-neon-gold flex items-center gap-2"
               >
                 <span>Ver Caso Completo</span>
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/></svg>
               </a>
             )}
             <button
-              class="w-full sm:w-auto justify-center px-5 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-200 hover:text-white glass-panel border border-white/10 hover:border-amber-400/50 transition-all open-ria-modal-btn"
+              class="w-full sm:w-auto min-h-[44px] justify-center px-5 py-3 rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-200 hover:text-white glass-panel border border-white/10 hover:border-amber-400/50 transition-all flex items-center open-ria-modal-btn"
             >
               Arquitectura de Agentes 🔍
             </button>

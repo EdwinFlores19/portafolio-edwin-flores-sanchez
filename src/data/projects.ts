@@ -77,12 +77,12 @@ export const projects: Project[] = [
     awardBadge: "⚡ -80 % de tiempo en el proceso ETL",
     isPrivateCode: true,
     privateCodeBadge: "🔒 Código Privado / Enterprise Protected",
-    description: "Pipeline ETL desarrollado en Python con IA para automatizar la extracción desde los sistemas de origen y la preparación de datos para SAP Migration Cockpit durante el upgrade de S/4HANA de Clínica Internacional. Incluye agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan evidencias.",
+    description: "Pipeline ETL desarrollado en Python con IA para automatizar la extracción limpia desde los sistemas de origen (archivos CSV UTF-8 particionados con verificación de integridad SHA-256, sin tablas Z de mapeo) y la preparación de datos para SAP Migration Cockpit durante el upgrade de S/4HANA de Clínica Internacional. Incluye agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan evidencias.",
     features: [
-      "Pipeline ETL en Python e IA: extracción desde los sistemas de origen y preparación de datos para Migration Cockpit.",
+      "Extracción por lotes sin tablas Z de mapeo mediante CSV UTF-8 particionados y verificación de integridad SHA-256.",
+      "Pipeline ETL en Python e IA: transformación y preparación automatizada de datos para plantillas de SAP Migration Cockpit.",
       "Agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan evidencias.",
-      "Migración de 4 millones de registros de FI, CO, MM, SD, PM y HR: mock loads, conciliaciones origen-destino, control de rechazos, reprocesos y cutover.",
-      "Carga mediante SAP Migration Cockpit, herramienta estándar alineada con Clean Core."
+      "Migración de 4 millones de registros de FI, CO, MM, SD, PM y HR: mock loads, conciliaciones origen-destino, control de rechazos y cutover."
     ],
     techStack: ["Python", "IA", "SAP S/4HANA", "SAP Migration Cockpit", "SAP GUI", "Fiori"],
     metrics: [

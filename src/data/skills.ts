@@ -29,7 +29,9 @@ export const skillCategories: SkillCategory[] = [
       { name: "Migration Cockpit", highlight: true, tag: "4 M registros" },
       { name: "CBC (Central Business Configuration)" },
       { name: "Fiori" },
-      { name: "Joule" },
+      { name: "Joule & Joule Studio", highlight: true },
+      { name: "SAP Build Process Automation" },
+      { name: "SAP Business Data Cloud" },
       { name: "Extensibilidad Key User" },
       { name: "ABAP Cloud" },
       { name: "ABAP" },
@@ -112,9 +114,11 @@ export const skillCategories: SkillCategory[] = [
     accent: "cyan",
     skills: [
       { name: "Codex" },
-      { name: "Claude Code" },
+      { name: "Claude Code", highlight: true },
       { name: "Antigravity" },
       { name: "MCP (Model Context Protocol)", highlight: true },
+      { name: "Google ADK (Agent Development Kit)", highlight: true },
+      { name: "n8n Workflows" },
       { name: "Eclipse ADT" },
       { name: "Git / GitHub" },
       { name: "IntelliJ IDEA" }

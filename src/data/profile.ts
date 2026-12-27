@@ -34,6 +34,7 @@ export interface ProfileData {
     experience: string;
     etlReduction: string;
     recordsMigrated: string;
+    verifiedCredentials: number;
   };
   education: Education[];
   references: Reference[];
@@ -58,21 +59,22 @@ export const profile: ProfileData = {
   phone: "(+51) 910 193 590",
   whatsappLink:
     "https://wa.me/51910193590?text=Hola%20Edwin,%20revis%C3%A9%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20sobre%20una%20oportunidad.",
-  linkedin: "https://www.linkedin.com/in/edwin-junior-flores-sanchez",
+  linkedin: "https://www.linkedin.com/in/edwinflores19/",
   github: "https://github.com/EdwinFlores19",
   stats: {
     interventions: 17,
     experience: "2 años 9 meses",
     etlReduction: "80 %",
-    recordsMigrated: "4 M"
+    recordsMigrated: "4 M",
+    verifiedCredentials: 70
   },
   education: [
     {
       degree: "Bachiller en Ingeniería de Sistemas de Información",
-      institution: "Universidad San Ignacio de Loyola (USIL)",
+      institution: "Universidad San Ignacio de Loyola (USIL) — Facultad de Ingeniería e Inteligencia Artificial",
       period: "2021 – 2026",
-      detail: "Tercio Superior. Alumno de Excelencia USIL: desempeño académico destacado y liderazgo como delegado de todos los cursos.",
-      badge: "Tercio Superior",
+      detail: "Grado académico obtenido en octubre de 2026 en el Tercio Superior. Alumno de Excelencia USIL: desempeño académico destacado y liderazgo como delegado de todos los cursos.",
+      badge: "Tercio Superior · Oct. 2026",
       status: "completed"
     },
     {
@@ -80,23 +82,23 @@ export const profile: ProfileData = {
       institution: "Universidad San Ignacio de Loyola (USIL)",
       period: "2024 – 2026",
       detail: "Desarrollo de productos tecnológicos, innovación y validación ágil de ideas.",
-      badge: "Mención",
+      badge: "Mención Especial",
       status: "completed"
     },
     {
       degree: "Applied Business Management (Bachelor’s)",
       institution: "BYU-Idaho (EE. UU., en línea)",
       period: "2026 – Actualidad",
-      detail: "Programa de grado en gestión de negocios aplicada, cursado en línea.",
+      detail: "Programa internacional de grado en gestión de negocios aplicada, cursado íntegramente en inglés.",
       badge: "En curso",
       status: "in-progress"
     },
     {
-      degree: "Inglés — Nivel Avanzado",
+      degree: "Inglés — Nivel Avanzado (Fase Avanzada Culminada)",
       institution: "Asociación Cultural Peruano Británica (Británico)",
-      period: "2026",
-      detail: "Comunicación técnica y colaboración en equipos multiculturales.",
-      badge: "Avanzado",
+      period: "Jun. – Dic. 2026",
+      detail: "Constancia oficial de Fase Avanzada culminada satisfactoriamente (ciclos AD1 a AD6). Comunicación técnica y colaboración fluida en equipos multiculturales.",
+      badge: "Fase Avanzada Culminada",
       status: "completed"
     }
   ],

@@ -43,11 +43,11 @@ export const humanSideItems: HumanSideItem[] = [
     title: "Liderazgo & Mentoría SAP",
     subtitle: "Multiplicando el conocimiento en el ecosistema empresarial",
     category: "Mentoría",
-    description: "Capacitación en SAP PS para STRACON (S/4HANA Cloud Private Edition), formador interno en SEIDOR sobre SAP Joule, GROW y RISE with SAP, e instructor de un trainee en SAP FI & CO: navegación, datos maestros, procesos, migración y ciclo de vida de proyectos.",
+    description: "Capacitación en SAP PS para STRACON (S/4HANA Cloud Private Edition), formador interno en SEIDOR sobre SAP Joule, GROW y RISE with SAP, e instructor de trainees en SAP FI & CO con autoría de guías prácticas sobre 50 flujos end-to-end en SAP Fiori con localización fiscal peruana.",
     highlights: [
+      "Autoría de material didáctico práctico de 50 flujos FI/CO en SAP Fiori (IGV, detracciones, MIGO/MIRO, EM/RF, pagos automáticos y cierre CO).",
       "Capacitación de participantes en SAP PS: estructuras WBS, presupuestos, planificación e integración funcional (STRACON).",
-      "Mentoría a un trainee en navegación SAP, datos maestros, procesos y flujos del módulo financiero y de costos.",
-      "Formador en IA aplicada a SAP: SAP Joule, Clean Core y optimización de procesos con IA generativa."
+      "Formador en IA aplicada a SAP: SAP Joule, Joule Studio, Clean Core y optimización de procesos con IA generativa."
     ],
     quote: "El verdadero dominio de un sistema se demuestra en la capacidad de hacerlo comprensible para los demás."
   }

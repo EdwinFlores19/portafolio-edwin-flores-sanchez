@@ -1,5 +1,5 @@
 ﻿---
-// InteractiveTerminal.astro - Futuristic EdwinOS v2.7.0 Hacker Terminal & HUD Console
+// InteractiveTerminal.astro - Futuristic EdwinOS v2.8.0 Hacker Terminal & HUD Console
 import { terminalCommands } from '../data/terminalCommands';
 ---
 
@@ -15,7 +15,7 @@ import { terminalCommands } from '../data/terminalCommands';
     <span class="text-cyan-400 font-black">>_</span>
     <span class="hidden xs:inline sm:inline">EdwinOS</span>
     <span class="xs:hidden">CLI</span>
-    <span class="hidden md:inline text-[11px] text-slate-400 font-normal">v2.7.0</span>
+    <span class="hidden md:inline text-[11px] text-slate-400 font-normal">v2.8.0</span>
     <span class="hidden sm:inline px-1.5 py-0.5 rounded bg-cyan-900/50 text-[10px] text-cyan-200 border border-cyan-700/40">CLI</span>
   </button>
 </div>
@@ -38,7 +38,7 @@ import { terminalCommands } from '../data/terminalCommands';
         <button class="w-3.5 h-3.5 rounded-full bg-emerald-500/80 cursor-pointer hover:opacity-100 p-0 border-none transition-opacity" id="term-max-btn" title="Maximizar / Restaurar" aria-label="Maximizar o restaurar terminal"></button>
         <span id="terminal-window-title" class="text-xs font-bold text-slate-300 ml-2 flex items-center gap-2">
           <span>edwin@s4hana-ai: ~</span>
-          <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/40">EdwinOS Kernel 2.7.0</span>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/40">EdwinOS Kernel 2.8.0</span>
         </span>
       </div>
 
@@ -58,7 +58,7 @@ import { terminalCommands } from '../data/terminalCommands';
     <div id="terminal-screen" class="flex-1 p-3.5 sm:p-4 overflow-y-auto space-y-3 text-xs leading-relaxed text-slate-200">
       <div class="text-cyan-400 font-bold">
         ╔══════════════════════════════════════════════════════════════════╗<br/>
-        ║   EDWIN JUNIOR FLORES SANCHEZ — TERMINAL INTERACTIVO v2.7.0      ║<br/>
+        ║   EDWIN JUNIOR FLORES SANCHEZ — TERMINAL INTERACTIVO v2.8.0      ║<br/>
         ║   SAP S/4HANA Enterprise Architect & Autonomous AI Specialist    ║<br/>
         ╚══════════════════════════════════════════════════════════════════╝
       </div>
@@ -74,6 +74,7 @@ import { terminalCommands } from '../data/terminalCommands';
     <div class="px-3 sm:px-4 py-2 bg-slate-900/60 border-t border-white/5 flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px] whitespace-nowrap">
       <span class="text-slate-400 text-[10px] uppercase mr-1 shrink-0">Comandos:</span>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="whoami">whoami</button>
+      <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-amber-950/50 hover:bg-amber-900/70 text-amber-200 border border-amber-500/50 transition-all font-bold" data-cmd="certs">certs 🏅</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="sap">sap</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="ai">ai</button>
       <button class="term-chip shrink-0 px-2.5 py-1 rounded-md bg-white/5 hover:bg-cyan-500/20 text-cyan-300 border border-white/10 hover:border-cyan-400/40 transition-all" data-cmd="cleancore">cleancore</button>
@@ -243,10 +244,14 @@ import { terminalCommands } from '../data/terminalCommands';
       'clean_core': 'cleancore',
       'clean': 'cleancore',
       'core': 'cleancore',
-      'certificaciones': 'education',
-      'certificados': 'education',
-      'cert': 'education',
-      'certs': 'education',
+      'certificaciones': 'certs',
+      'certificados': 'certs',
+      'cert': 'certs',
+      'certs': 'certs',
+      'credenciales': 'certs',
+      'insignias': 'certs',
+      'badges': 'certs',
+      'badge': 'certs',
       'formacion': 'education',
       'educacion': 'education',
       'estudios': 'education',

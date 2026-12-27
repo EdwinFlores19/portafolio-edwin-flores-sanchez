@@ -10,15 +10,16 @@ Sitio estático construido con **Astro 5 + Tailwind CSS**, desplegado en GitHub 
   - `experience.ts` experiencia por cliente (alineada con el CV)
   - `projects.ts` proyectos destacados
   - `skills.ts` dominio técnico por área
+  - `credentials.ts` bóveda de 70 credenciales e insignias digitales verificadas (SAP Learning, Anthropic Academy, Google Skills y PMI)
   - `humanSide.ts` voluntariado, danza y mentoría
-  - `terminalCommands.ts` comandos de la consola EdwinOS
-- `src/components/` secciones de la página (Hero, Proyectos, Experiencia, Skills, Formación, Contacto, Terminal…).
-- `src/layouts/Layout.astro` SEO, Open Graph, JSON-LD y Content-Security-Policy.
+  - `terminalCommands.ts` comandos de la consola EdwinOS v2.8.0
+- `src/components/` secciones de la página (Hero, Proyectos, Experiencia, Skills, Credenciales, Formación, Contacto, Terminal…).
+- `src/layouts/Layout.astro` SEO, Open Graph, JSON-LD (`hasCredential`) y Content-Security-Policy.
 
 ## Reglas de contenido
 
 1. Toda cifra publicada debe poder respaldarse en el CV vigente.
-2. **No publicar certificaciones hasta que estén obtenidas** (hoy están en progreso). Al obtenerlas, crear una sección dedicada con enlace de verificación oficial.
+2. **Solo publicar credenciales e insignias efectivamente obtenidas/verificadas** (70 activas con sus códigos y URLs públicas; cursos con examen de certificación pendiente se excluyen hasta aprobar el examen).
 3. Las referencias se muestran sin teléfono; los datos se entregan bajo solicitud.
 
 ## Desarrollo

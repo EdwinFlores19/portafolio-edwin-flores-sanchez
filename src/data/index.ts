@@ -9,6 +9,7 @@ export * from './projects';
 export * from './experience';
 export * from './skills';
 export * from './humanSide';
+export * from './credentials';
 export * from './terminalCommands';
 
 import { profile, type ProfileData } from './profile';
@@ -16,6 +17,7 @@ import { projects, flagshipProject, type Project } from './projects';
 import { experiences, type CompanyExperience, type ClientProject } from './experience';
 import { skillCategories, type SkillCategory, type SkillItem } from './skills';
 import { humanSideItems, type HumanSideItem } from './humanSide';
+import { credentials, credentialStats, type CredentialItem, type CredentialTrack } from './credentials';
 
 /**
  * Consulta de perfil y metadatos maestros
@@ -88,4 +90,23 @@ export function getHighlightedSkills(): SkillItem[] {
  */
 export function getHumanSideItems(): HumanSideItem[] {
   return humanSideItems;
+}
+
+/**
+ * Consulta de credenciales e insignias digitales verificadas
+ */
+export function getAllCredentials(): CredentialItem[] {
+  return credentials;
+}
+
+export function getFeaturedCredentials(): CredentialItem[] {
+  return credentials.filter(c => c.featured);
+}
+
+export function getCredentialsByTrack(track: CredentialTrack): CredentialItem[] {
+  return credentials.filter(c => c.track === track);
+}
+
+export function getCredentialStats() {
+  return credentialStats;
 }

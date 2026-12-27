@@ -2,6 +2,7 @@
 // Layout.astro - Main Cyberpunk Layout with SEO, OpenGraph and Meta tags
 import '../styles/global.css';
 import { profile } from '../data/profile';
+import { credentialStats, GOOGLE_SKILLS_PUBLIC_PROFILE } from '../data/credentials';
 import { getAssetUrl } from '../utils/assets';
 
 interface Props {
@@ -11,7 +12,7 @@ interface Props {
 
 const {
   title = `${profile.fullName} | Consultor SAP S/4HANA (FI/CO · MM · PS) & Automatización con IA`,
-  description = 'Consultor Funcional SAP S/4HANA (FI/CO, MM, PS) con 17 intervenciones en Greenfield, Bluefield, rollouts y upgrades. Automatización de ETL y pruebas con Python e IA. Lima, Perú.'
+  description = `Consultor Funcional SAP S/4HANA (FI/CO, MM, PS) con 17 intervenciones en Greenfield, Bluefield, rollouts y upgrades, y ${credentialStats.total} credenciales verificadas en SAP Learning, Anthropic, Google Cloud y PMI. Lima, Perú.`
 } = Astro.props;
 
 const siteOrigin = Astro.site || new URL('https://edwinflores19.github.io');
@@ -104,12 +105,49 @@ const ogImageUrl = new URL(getAssetUrl('/assets/perfil.jpg'), Astro.site || 'htt
             "1er Lugar Concurso Capstone USIL 2025 (Proyecto RIA)",
             "Tercio Superior Ingeniería de Sistemas de Información USIL"
           ],
+          "hasCredential": [
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Exploring SAP Business AI Platform Architecture (Advanced)",
+              "credentialCategory": "Digital Badge",
+              "recognizedBy": { "@type": "Organization", "name": "SAP" },
+              "url": "https://badger.learning.sap.com/verify/xuhyb-fyvol-matam-tusid-fyhap"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Practicing Clean Core Extensibility for SAP S/4HANA Cloud",
+              "credentialCategory": "Digital Badge",
+              "recognizedBy": { "@type": "Organization", "name": "SAP" },
+              "url": "https://badger.learning.sap.com/verify/xafih-bebov-bipal-likyp-tacyh"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Model Context Protocol: Advanced topics & Building with the Claude API",
+              "credentialCategory": "Digital Badge",
+              "recognizedBy": { "@type": "Organization", "name": "Anthropic" },
+              "url": "https://academy.claude.com/badges/4205b6c1-9522-4cc6-8822-0908e2e889bd"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "Build Your First Agent with Agent Development Kit (ADK)",
+              "credentialCategory": "Digital Badge",
+              "recognizedBy": { "@type": "Organization", "name": "Google Cloud" },
+              "url": "https://www.skills.google/public_profiles/ef93df73-2513-4db1-8de0-03e22b109ca6/badges/30307756"
+            },
+            {
+              "@type": "EducationalOccupationalCredential",
+              "name": "M.O.R.E. Essentials: Maximizing Project Success (93.33%)",
+              "credentialCategory": "Certificate",
+              "recognizedBy": { "@type": "Organization", "name": "Project Management Institute (PMI)" }
+            }
+          ],
           "url": siteRoot,
           "knowsLanguage": ["es", "en"],
           "address": { "@type": "PostalAddress", "addressLocality": "Lima", "addressCountry": "PE" },
           "sameAs": [
             profile.linkedin,
-            profile.github
+            profile.github,
+            GOOGLE_SKILLS_PUBLIC_PROFILE
           ]
         },
         {

@@ -1,5 +1,86 @@
 ﻿---
-// SapAiBridge.astro - Interactive Architectural HUD Diagram with Animated Optical Pipeline Beams
+// SapAiBridge.astro - Live Interactive Pipeline Visualizer & Stage Telemetry Inspector (v4.0.0)
+const stages = [
+  {
+    id: '01',
+    shortLabel: 'Input Legado',
+    title: 'Extracción & Datos Legados',
+    summary: 'Datos maestros y transaccionales de FI, CO, MM, SD, PM y HR extraídos por lotes en CSV UTF-8 particionados con integridad SHA-256, sin tablas Z de mapeo.',
+    metric: '4 millones de registros',
+    accent: 'cyan',
+    input: 'Tablas origen de FI, CO, MM, SD, PM y HR en el sistema legado.',
+    processing: 'Extracción particionada por lotes en formato CSV UTF-8 estandarizado.',
+    integrity: 'Hash SHA-256 por lote · cero tablas Z de mapeo en el ERP.',
+    output: 'Paquetes de datos limpios, trazables y listos para transformación.'
+  },
+  {
+    id: '02',
+    shortLabel: 'Pipeline IA',
+    title: 'ETL Automatizado con IA',
+    summary: 'Pipeline en Python con IA que automatiza la extracción desde los sistemas de origen y la preparación de datos para las plantillas de SAP Migration Cockpit.',
+    metric: '-80 % tiempo del proceso ETL',
+    accent: 'purple',
+    input: 'Lotes CSV UTF-8 validados + reglas de mapeo funcional S/4HANA.',
+    processing: 'Scripts en Python asistidos por IA para limpieza y normalización.',
+    integrity: 'Controles automáticos de formato, llaves maestras y consistencia.',
+    output: 'Plantillas compatibles con SAP Migration Cockpit listas para carga.'
+  },
+  {
+    id: '03',
+    shortLabel: 'Agentes ERP',
+    title: 'Agentes Autónomos ERP',
+    summary: 'Agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan las evidencias.',
+    metric: 'Pruebas y cargas automatizadas',
+    accent: 'sky',
+    input: 'Casos de prueba funcionales y lotes preparados en ambiente QA/PRD.',
+    processing: 'Ejecución asistida por agentes de IA sobre pantallas SAP GUI y Fiori.',
+    integrity: 'Captura sistemática de resultados, estados y logs de ejecución.',
+    output: 'Evidencias de pruebas y cargas documentadas para aprobación funcional.'
+  },
+  {
+    id: '04',
+    shortLabel: 'Clean Core',
+    title: 'SAP S/4HANA Go-Live',
+    summary: 'Carga con SAP Migration Cockpit: mock loads, conciliaciones origen-destino, control de rechazos, reprocesos y cutover.',
+    metric: 'Herramienta estándar SAP',
+    accent: 'amber',
+    input: 'Plantillas transformadas y aprobadas tras ciclos de mock load.',
+    processing: 'Carga controlada en S/4HANA con SAP Migration Cockpit estándar.',
+    integrity: 'Conciliación origen-destino, gestión de rechazos y reprocesos.',
+    output: 'Cutover ordenado y operación estabilizada bajo principio Clean Core.'
+  }
+] as const;
+
+const accentClasses = {
+  cyan: {
+    bar: 'bg-cyan-400 shadow-[0_0_10px_rgba(0,243,255,0.9)]',
+    badge: 'bg-cyan-950/90 text-cyan-300 border-cyan-400/55',
+    label: 'text-cyan-300',
+    border: 'border-cyan-500/35 hover:border-cyan-400/85',
+    active: 'border-cyan-400 shadow-[0_0_28px_-6px_rgba(0,243,255,0.5)] bg-cyan-950/30'
+  },
+  purple: {
+    bar: 'bg-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.9)]',
+    badge: 'bg-purple-950/90 text-purple-200 border-purple-400/55',
+    label: 'text-purple-300',
+    border: 'border-purple-500/40 hover:border-purple-400/85',
+    active: 'border-purple-400 shadow-[0_0_28px_-6px_rgba(168,85,247,0.5)] bg-purple-950/30'
+  },
+  sky: {
+    bar: 'bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.9)]',
+    badge: 'bg-sky-950/90 text-sky-200 border-sky-400/55',
+    label: 'text-sky-300',
+    border: 'border-sky-500/40 hover:border-cyan-400/85',
+    active: 'border-sky-400 shadow-[0_0_28px_-6px_rgba(56,189,248,0.5)] bg-sky-950/30'
+  },
+  amber: {
+    bar: 'bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.9)]',
+    badge: 'bg-amber-950/90 text-amber-200 border-amber-400/55',
+    label: 'text-amber-300',
+    border: 'border-amber-500/40 hover:border-amber-400/85',
+    active: 'border-amber-400 shadow-[0_0_28px_-6px_rgba(251,191,36,0.5)] bg-amber-950/30'
+  }
+} as const;
 ---
 
 <section id="bridge" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden" aria-labelledby="bridge-title">
@@ -13,157 +94,264 @@
         <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
         <span>02 // Arquitectura ETL &amp; Agentes ERP</span>
       </div>
-      <h2 id="bridge-title" class="text-3xl sm:text-4xl md:text-5xl font-bold font-display text-white tracking-tight">
+      <h2 id="bridge-title" class="text-3xl sm:text-4xl md:text-5xl font-bold font-tech uppercase tracking-wide text-white">
         El Puente <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-amber-300">SAP &amp; Inteligencia Artificial</span>
       </h2>
       <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
-        Combinando la solidez transaccional de SAP S/4HANA con pipelines automatizados en Python y agentes autónomos que operan GUI y Fiori. Un nuevo estándar de velocidad para proyectos empresariales.
+        Combinando la solidez transaccional de SAP S/4HANA con pipelines automatizados en Python y agentes autónomos que operan GUI y Fiori. Selecciona cualquier nodo para inspeccionar su telemetría técnica.
       </p>
     </div>
 
     <!-- Main Architecture Blueprint Panel -->
-    <div class="hud-corners glass-panel radar-grid rounded-3xl p-5 sm:p-8 lg:p-10 border border-cyan-500/35 shadow-[0_0_50px_-15px_rgba(0,243,255,0.2)] relative overflow-hidden">
+    <div class="holo-beam-frame cyber-chamfer shadow-[0_0_55px_-18px_rgba(0,243,255,0.28)]">
+      <div class="holo-beam-inner cyber-chamfer p-5 sm:p-8 lg:p-10 relative overflow-hidden">
+        <!-- Subtle Radar Grid Layer (kept separate so it never overrides .holo-beam-inner fill) -->
+        <div class="absolute inset-0 radar-grid opacity-85 pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Ambient Backlight -->
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[300px] bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none" aria-hidden="true"></div>
+        <!-- Ambient Backlight -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[300px] bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none" aria-hidden="true"></div>
 
-      <!-- Top Status Telemetry Bar -->
-      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 font-mono text-xs text-slate-300">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span class="text-white font-bold tracking-wide">CASO REAL: CLÍNICA INTERNACIONAL — UPGRADE S/4HANA</span>
+        <!-- Top Status Telemetry Bar -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 font-mono text-xs text-slate-300">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-white font-bold tracking-wide">CASO REAL: CLÍNICA INTERNACIONAL — UPGRADE S/4HANA</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-purple-950/75 text-purple-200 border border-purple-500/50 font-bold">-80 % Tiempo ETL</span>
+            <span class="px-3 py-1 rounded-full bg-cyan-950/75 text-cyan-200 border border-cyan-500/50 font-bold">4 M de registros</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-950/75 text-emerald-200 border border-emerald-500/50 font-bold">SHA-256 Verified</span>
+          </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-purple-950/75 text-purple-200 border border-purple-500/50 font-bold">-80 % Tiempo ETL</span>
-          <span class="px-3 py-1 rounded-full bg-cyan-950/75 text-cyan-200 border border-cyan-500/50 font-bold">4 M de registros</span>
-          <span class="px-3 py-1 rounded-full bg-emerald-950/75 text-emerald-200 border border-emerald-500/50 font-bold">SHA-256 Verified</span>
+
+        <!-- VISIBLE Illuminated Fiber-Optic Conduit Bus (ABOVE Cards) -->
+        <div class="hidden xl:block relative z-10 pt-7 pb-3 px-6" aria-hidden="true">
+          <svg class="w-full h-10" viewBox="0 0 1000 40" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="optical-bus-v4" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#00f3ff" />
+                <stop offset="33%" stop-color="#a855f7" />
+                <stop offset="66%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+            <line x1="125" y1="20" x2="875" y2="20" stroke="rgba(148,163,184,0.2)" stroke-width="4" stroke-linecap="round" />
+            <line x1="125" y1="20" x2="875" y2="20" stroke="url(#optical-bus-v4)" stroke-width="2.5" class="pipeline-beam" />
+            <circle cx="125" cy="20" r="7" fill="#03060f" stroke="#00f3ff" stroke-width="2.5" />
+            <circle cx="375" cy="20" r="7" fill="#03060f" stroke="#a855f7" stroke-width="2.5" />
+            <circle cx="625" cy="20" r="7" fill="#03060f" stroke="#38bdf8" stroke-width="2.5" />
+            <circle cx="875" cy="20" r="7" fill="#03060f" stroke="#fbbf24" stroke-width="2.5" />
+            <circle cx="125" cy="20" r="2.5" fill="#00f3ff" />
+            <circle cx="375" cy="20" r="2.5" fill="#a855f7" />
+            <circle cx="625" cy="20" r="2.5" fill="#38bdf8" />
+            <circle cx="875" cy="20" r="2.5" fill="#fbbf24" />
+          </svg>
         </div>
-      </div>
 
-      <!-- 4-Step Optical Pipeline Stage -->
-      <div class="relative z-10 pt-8">
-        <!-- Animated Horizontal Optical Bus (Desktop XL+) -->
-        <svg class="hidden xl:block absolute top-[44%] left-8 right-8 h-8 w-[calc(100%-4rem)] pointer-events-none z-0" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="0" y1="16" x2="1000" y2="16" stroke="rgba(0,243,255,0.18)" stroke-width="2" />
-          <line x1="0" y1="16" x2="1000" y2="16" stroke="url(#optical-beam-grad)" stroke-width="2.5" class="pipeline-beam" />
-          <defs>
-            <linearGradient id="optical-beam-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#00f3ff" />
-              <stop offset="35%" stop-color="#a855f7" />
-              <stop offset="70%" stop-color="#38bdf8" />
-              <stop offset="100%" stop-color="#fbbf24" />
-            </linearGradient>
-          </defs>
-        </svg>
-
-        <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
-
-          <!-- Node 01: Legacy Extraction -->
-          <article class="hud-card glass-panel rounded-2xl p-5 border border-cyan-500/35 hover:border-cyan-400/80 transition-all duration-300 group space-y-3 bg-[#060c1b]/90">
-            <div class="h-[2px] w-10 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(0,243,255,0.8)]"></div>
-            <div class="flex items-center justify-between">
-              <span class="w-9 h-9 rounded-xl bg-cyan-950/90 text-cyan-300 font-mono font-black flex items-center justify-center text-sm border border-cyan-400/50">
-                01
-              </span>
-              <span class="text-[10px] font-mono text-cyan-300 uppercase font-bold tracking-wider">Input Legado</span>
-            </div>
-            <h3 class="text-base font-bold text-white font-display group-hover:text-cyan-300 transition-colors">
-              Extracción &amp; Datos Legados
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Datos maestros y transaccionales de FI, CO, MM, SD, PM y HR extraídos por lotes en CSV UTF-8 particionados con integridad SHA-256, sin tablas Z de mapeo.
-            </p>
-            <div class="pt-2 border-t border-white/5 text-[11px] font-mono text-cyan-300 flex items-center gap-1.5 font-semibold">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              <span>4 millones de registros</span>
-            </div>
-          </article>
-
-          <!-- Node 02: Python AI Pipeline -->
-          <article class="hud-card glass-panel rounded-2xl p-5 border border-purple-500/45 hover:border-purple-400/85 transition-all duration-300 group space-y-3 bg-[#060c1b]/90 shadow-neon-purple/15">
-            <div class="h-[2px] w-10 rounded-full bg-purple-400 shadow-[0_0_10px_rgba(168,85,247,0.85)]"></div>
-            <div class="flex items-center justify-between">
-              <span class="w-9 h-9 rounded-xl bg-purple-950/90 text-purple-200 font-mono font-black flex items-center justify-center text-sm border border-purple-400/55">
-                02
-              </span>
-              <span class="text-[10px] font-mono text-purple-300 uppercase font-bold tracking-wider">Pipeline IA</span>
-            </div>
-            <h3 class="text-base font-bold text-white font-display group-hover:text-purple-300 transition-colors">
-              ETL Automatizado con IA
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Pipeline en Python con IA que automatiza la extracción desde los sistemas de origen y la preparación de datos para las plantillas de SAP Migration Cockpit.
-            </p>
-            <div class="pt-2 border-t border-white/5 text-[11px] font-mono text-purple-300 flex items-center gap-1.5 font-bold">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>-80 % tiempo del proceso ETL</span>
-            </div>
-          </article>
-
-          <!-- Node 03: Autonomous GUI/Fiori Agents -->
-          <article class="hud-card glass-panel rounded-2xl p-5 border border-sky-500/45 hover:border-cyan-400/85 transition-all duration-300 group space-y-3 bg-[#060c1b]/90 shadow-neon-cyan/15">
-            <div class="h-[2px] w-10 rounded-full bg-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.85)]"></div>
-            <div class="flex items-center justify-between">
-              <span class="w-9 h-9 rounded-xl bg-sky-950/90 text-sky-200 font-mono font-black flex items-center justify-center text-sm border border-sky-400/55">
-                03
-              </span>
-              <span class="text-[10px] font-mono text-sky-300 uppercase font-bold tracking-wider">Agentes ERP</span>
-            </div>
-            <h3 class="text-base font-bold text-white font-display group-hover:text-sky-300 transition-colors">
-              Agentes Autónomos ERP
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Agentes de IA para SAP GUI y Fiori que automatizan pruebas y cargas de migración y documentan las evidencias.
-            </p>
-            <div class="pt-2 border-t border-white/5 text-[11px] font-mono text-sky-300 flex items-center gap-1.5 font-bold">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-              <span>Pruebas y cargas automatizadas</span>
-            </div>
-          </article>
-
-          <!-- Node 04: S/4HANA Clean Core -->
-          <article class="hud-card glass-panel rounded-2xl p-5 border border-amber-500/45 hover:border-amber-400/85 transition-all duration-300 group space-y-3 bg-[#060c1b]/90 shadow-neon-gold/15">
-            <div class="h-[2px] w-10 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.85)]"></div>
-            <div class="flex items-center justify-between">
-              <span class="w-9 h-9 rounded-xl bg-amber-950/90 text-amber-200 font-mono font-black flex items-center justify-center text-sm border border-amber-400/55">
-                04
-              </span>
-              <span class="text-[10px] font-mono text-amber-300 uppercase font-bold tracking-wider">Clean Core</span>
-            </div>
-            <h3 class="text-base font-bold text-white font-display group-hover:text-amber-300 transition-colors">
-              SAP S/4HANA Go-Live
-            </h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Carga con SAP Migration Cockpit: mock loads, conciliaciones origen-destino, control de rechazos, reprocesos y cutover.
-            </p>
-            <div class="pt-2 border-t border-white/5 text-[11px] font-mono text-amber-300 flex items-center gap-1.5 font-bold">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-              <span>Herramienta estándar SAP</span>
-            </div>
-          </article>
-
+        <!-- 4 Interactive Stage Selector Buttons (Zero nested interactive elements) -->
+        <div class="relative z-10 pt-5 xl:pt-1 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          {stages.map((st, idx) => {
+            const ac = accentClasses[st.accent];
+            return (
+              <button
+                type="button"
+                data-stage={String(idx)}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class={`bridge-stage-btn hud-card cyber-chamfer-sm min-h-[44px] w-full text-left p-5 border transition-all duration-300 flex flex-col justify-between gap-3 bg-[#060c1b]/92 group ${ac.border} ${idx === 0 ? ac.active : ''}`}
+              >
+                <div class="space-y-3 w-full">
+                  <div class={`h-[2px] w-11 ${ac.bar}`}></div>
+                  <div class="flex items-center justify-between w-full">
+                    <span class={`w-9 h-9 rounded-lg font-mono font-black flex items-center justify-center text-sm border ${ac.badge}`}>
+                      {st.id}
+                    </span>
+                    <span class={`text-[10px] font-mono uppercase font-bold tracking-wider ${ac.label}`}>
+                      {st.shortLabel}
+                    </span>
+                  </div>
+                  <h3 class="text-base font-bold text-white font-tech tracking-wide uppercase">
+                    {st.title}
+                  </h3>
+                  <p class="text-xs text-slate-300 leading-relaxed font-sans font-normal">
+                    {st.summary}
+                  </p>
+                </div>
+                <div class={`pt-2.5 border-t border-white/10 w-full text-[11px] font-mono font-bold flex items-center justify-between gap-1.5 ${ac.label}`}>
+                  <span>{st.metric}</span>
+                  <span aria-hidden="true" class="text-xs opacity-70 group-hover:translate-x-0.5 transition-transform">▸</span>
+                </div>
+              </button>
+            );
+          })}
         </div>
-      </div>
 
-      <!-- Bottom Insight Readout -->
-      <div class="relative z-10 mt-8 p-4 sm:p-5 rounded-2xl bg-[#040814]/90 border border-cyan-500/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs">
-        <div class="flex items-center gap-3">
-          <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0" aria-hidden="true">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </span>
-          <p class="text-slate-300 font-normal leading-relaxed">
-            <strong class="text-white font-semibold">Principio Clean Core:</strong> Mantener el estándar limpio en el ERP mientras la IA y la automatización se orquestan en capas desacopladas (Python, BTP, SAP Joule).
-          </p>
-        </div>
-        <a
-          href="#experience"
-          class="btn-cyber-sheen shrink-0 min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-all text-xs font-bold"
+        <!-- Live Stage Architecture Readout Console -->
+        <div
+          id="bridge-stage-console"
+          aria-live="polite"
+          class="relative z-10 mt-6 cyber-chamfer-sm bg-[#030712]/95 border border-cyan-400/35 p-5 sm:p-6 font-mono space-y-4"
         >
-          Ver Casos de Clientes →
-        </a>
-      </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+              <span id="stage-console-heading" class="text-xs sm:text-sm font-bold text-white tracking-wider uppercase">
+                TELEMETRÍA NODO 01 // Extracción &amp; Datos Legados
+              </span>
+            </div>
+            <span id="stage-console-badge" class="text-[10px] px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 font-bold uppercase tracking-widest">
+              INSPECTOR ACTIVO
+            </span>
+          </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 text-xs">
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <span class="text-[10px] text-cyan-400 font-bold tracking-[0.2em] block">INPUT</span>
+              <p id="stage-console-input" class="text-slate-200 font-sans text-xs leading-relaxed">
+                {stages[0].input}
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <span class="text-[10px] text-purple-300 font-bold tracking-[0.2em] block">PROCESAMIENTO</span>
+              <p id="stage-console-proc" class="text-slate-200 font-sans text-xs leading-relaxed">
+                {stages[0].processing}
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <span class="text-[10px] text-emerald-300 font-bold tracking-[0.2em] block">CONTROL &amp; INTEGRIDAD</span>
+              <p id="stage-console-ctrl" class="text-slate-200 font-sans text-xs leading-relaxed">
+                {stages[0].integrity}
+              </p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+              <span class="text-[10px] text-amber-300 font-bold tracking-[0.2em] block">SALIDA VERIFICADA</span>
+              <p id="stage-console-out" class="text-slate-200 font-sans text-xs leading-relaxed">
+                {stages[0].output}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quantitative Before vs. After Telemetry Bar -->
+        <div class="relative z-10 mt-6 p-5 rounded-2xl bg-[#040915]/92 border border-white/10 space-y-4 font-mono">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="text-slate-200 font-bold uppercase tracking-wider">Comparativa de Eficiencia ETL (Clínica Internacional)</span>
+            <span class="text-emerald-300 font-bold">↓ 80 % de tiempo de proceso · 4 M registros · SHA-256</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-slate-400">
+                <span>ETL Tradicional Manual (línea base)</span>
+                <span class="text-slate-300 font-bold">100 % tiempo</span>
+              </div>
+              <div class="h-3 rounded-full bg-slate-800/90 overflow-hidden border border-white/10">
+                <div class="h-full w-full bg-gradient-to-r from-slate-500 to-rose-500/70 rounded-full"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] text-cyan-300">
+                <span class="font-bold">Pipeline Python + IA (S/4HANA Migration Cockpit)</span>
+                <span class="text-emerald-300 font-black">20 % tiempo (-80 %)</span>
+              </div>
+              <div class="h-3 rounded-full bg-slate-800/90 overflow-hidden border border-cyan-500/30">
+                <div class="h-full w-[20%] bg-gradient-to-r from-cyan-400 via-purple-400 to-emerald-400 rounded-full shadow-[0_0_14px_rgba(0,243,255,0.85)]"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Insight Readout -->
+        <div class="relative z-10 mt-6 p-4 sm:p-5 rounded-2xl bg-[#040814]/90 border border-cyan-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shrink-0" aria-hidden="true">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </span>
+            <p class="text-slate-300 font-normal leading-relaxed">
+              <strong class="text-white font-semibold">Principio Clean Core:</strong> Mantener el estándar limpio en el ERP mientras la IA y la automatización se orquestan en capas desacopladas (Python, BTP, SAP Joule).
+            </p>
+          </div>
+          <a
+            href="#experience"
+            class="btn-cyber-sheen shrink-0 min-h-[44px] inline-flex items-center px-4 py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-400/45 text-cyan-200 hover:bg-cyan-400 hover:text-slate-950 transition-all text-xs font-bold"
+          >
+            Ver Casos de Clientes →
+          </a>
+        </div>
+
+      </div>
     </div>
 
   </div>
 </section>
+
+<script>
+  const stageData = [
+    {
+      id: '01',
+      title: 'Extracción & Datos Legados',
+      input: 'Tablas origen de FI, CO, MM, SD, PM y HR en el sistema legado.',
+      processing: 'Extracción particionada por lotes en formato CSV UTF-8 estandarizado.',
+      integrity: 'Hash SHA-256 por lote · cero tablas Z de mapeo en el ERP.',
+      output: 'Paquetes de datos limpios, trazables y listos para transformación.',
+      activeClasses: ['border-cyan-400', 'bg-cyan-950/30']
+    },
+    {
+      id: '02',
+      title: 'ETL Automatizado con IA',
+      input: 'Lotes CSV UTF-8 validados + reglas de mapeo funcional S/4HANA.',
+      processing: 'Scripts en Python asistidos por IA para limpieza y normalización.',
+      integrity: 'Controles automáticos de formato, llaves maestras y consistencia.',
+      output: 'Plantillas compatibles con SAP Migration Cockpit listas para carga.',
+      activeClasses: ['border-purple-400', 'bg-purple-950/30']
+    },
+    {
+      id: '03',
+      title: 'Agentes Autónomos ERP',
+      input: 'Casos de prueba funcionales y lotes preparados en ambiente QA/PRD.',
+      processing: 'Ejecución asistida por agentes de IA sobre pantallas SAP GUI y Fiori.',
+      integrity: 'Captura sistemática de resultados, estados y logs de ejecución.',
+      output: 'Evidencias de pruebas y cargas documentadas para aprobación funcional.',
+      activeClasses: ['border-sky-400', 'bg-sky-950/30']
+    },
+    {
+      id: '04',
+      title: 'SAP S/4HANA Go-Live',
+      input: 'Plantillas transformadas y aprobadas tras ciclos de mock load.',
+      processing: 'Carga controlada en S/4HANA con SAP Migration Cockpit estándar.',
+      integrity: 'Conciliación origen-destino, gestión de rechazos y reprocesos.',
+      output: 'Cutover ordenado y operación estabilizada bajo principio Clean Core.',
+      activeClasses: ['border-amber-400', 'bg-amber-950/30']
+    }
+  ];
+
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.bridge-stage-btn');
+  const headingEl = document.getElementById('stage-console-heading');
+  const inputEl = document.getElementById('stage-console-input');
+  const procEl = document.getElementById('stage-console-proc');
+  const ctrlEl = document.getElementById('stage-console-ctrl');
+  const outEl = document.getElementById('stage-console-out');
+
+  const allActive = ['border-cyan-400', 'bg-cyan-950/30', 'border-purple-400', 'bg-purple-950/30', 'border-sky-400', 'bg-sky-950/30', 'border-amber-400', 'bg-amber-950/30'];
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.stage || '0');
+      const data = stageData[idx];
+      if (!data) return;
+
+      buttons.forEach((b) => {
+        b.setAttribute('aria-pressed', 'false');
+        b.classList.remove(...allActive);
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add(...data.activeClasses);
+
+      if (headingEl) headingEl.textContent = `TELEMETRÍA NODO ${data.id} // ${data.title}`;
+      if (inputEl) inputEl.textContent = data.input;
+      if (procEl) procEl.textContent = data.processing;
+      if (ctrlEl) ctrlEl.textContent = data.integrity;
+      if (outEl) outEl.textContent = data.output;
+    });
+  });
+</script>

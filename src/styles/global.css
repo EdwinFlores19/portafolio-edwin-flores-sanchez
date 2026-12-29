@@ -163,7 +163,118 @@ body {
   background-repeat: no-repeat;
 }
 
-/* Architectural Background Grid Overlay */
+/* AETHER-OS v4.0.0 Kinetic Conic Border Angle */
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes beamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@keyframes horizonDrift {
+  0% {
+    background-position: 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 0px 44px, 0px 0px;
+  }
+}
+
+/* Aerospace Chamfered Corner Geometry */
+.cyber-chamfer {
+  clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+.cyber-chamfer-sm {
+  clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+/* Spinning Conic Prismatic Laser Border Frames */
+.holo-beam-frame {
+  position: relative;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(0, 243, 255, 0.92),
+    rgba(168, 85, 247, 0.52),
+    rgba(15, 23, 42, 0.22) 45%,
+    rgba(0, 243, 255, 0.78) 72%,
+    rgba(251, 191, 36, 0.62) 86%,
+    rgba(0, 243, 255, 0.92)
+  );
+  animation: beamSpin 7s linear infinite;
+}
+
+.holo-beam-gold {
+  position: relative;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(251, 191, 36, 0.95),
+    rgba(0, 243, 255, 0.72),
+    rgba(15, 23, 42, 0.22) 48%,
+    rgba(251, 191, 36, 0.8) 78%,
+    rgba(168, 85, 247, 0.55) 90%,
+    rgba(251, 191, 36, 0.95)
+  );
+  animation: beamSpin 8s linear infinite;
+}
+
+.holo-beam-ring {
+  padding: 3px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    rgba(0, 243, 255, 0.95),
+    rgba(168, 85, 247, 0.75),
+    rgba(15, 23, 42, 0.35) 38%,
+    rgba(251, 191, 36, 0.85) 68%,
+    rgba(0, 243, 255, 0.95)
+  );
+  animation: beamSpin 6.5s linear infinite;
+}
+
+.holo-beam-inner {
+  background-color: #060c1b;
+  background-image: linear-gradient(160deg, rgba(9, 17, 34, 0.96) 0%, rgba(4, 9, 20, 0.96) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+/* 3D Perspective Receding Horizon Floor */
+.cyber-horizon-plane {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -6%;
+  height: 44vh;
+  min-height: 240px;
+  transform-origin: center bottom;
+  transform: perspective(560px) rotateX(68deg);
+  background-size: 44px 44px;
+  background-image:
+    linear-gradient(to bottom, rgba(0, 243, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(168, 85, 247, 0.12) 1px, transparent 1px);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 94%);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 94%);
+  animation: horizonDrift 10s linear infinite;
+}
+
+/* Horizontal Laser Scan Beam for SVG Viewports */
+.hud-scan-beam {
+  position: absolute;
+  inset-inline: 0;
+  height: 24px;
+  background: linear-gradient(to bottom, transparent, rgba(0, 243, 255, 0.14), transparent);
+  animation: scanline 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Subtle Architectural Background Grid Overlay */
 .cyber-grid-overlay {
   background-size: 44px 44px;
   background-image:
@@ -381,6 +492,11 @@ body {
     transition: none !important;
   }
   .holo-shimmer-text,
+  .holo-beam-frame,
+  .holo-beam-gold,
+  .holo-beam-ring,
+  .cyber-horizon-plane,
+  .hud-scan-beam,
   .pipeline-beam,
   .signal-bar,
   .animate-spin,

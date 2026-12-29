@@ -88,7 +88,7 @@ export const projects: Project[] = [
     metrics: [
       { label: "Reducción ETL", value: "-80 %" },
       { label: "Registros Migrados", value: "4 M" },
-      { label: "Módulos", value: "FI·CO·MM·SD·PM·HR" }
+      { label: "Módulos", value: "FI·CO·MM SD·PM·HR" }
     ],
     featured: true
   },

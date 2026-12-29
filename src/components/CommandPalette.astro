@@ -1,0 +1,345 @@
+---
+// CommandPalette.astro - AETHER-OS v4.0.0 Instant Keyboard Command Palette (Ctrl+K / Cmd+K)
+---
+
+<div
+  id="command-palette-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cmd-palette-title"
+  class="fixed inset-0 z-[70] flex items-start justify-center pt-16 sm:pt-24 px-3 sm:px-6 bg-black/80 backdrop-blur-md hidden"
+>
+  <div class="holo-beam-frame cyber-chamfer w-full max-w-2xl shadow-[0_0_80px_-10px_rgba(0,243,255,0.45)]">
+    <div class="holo-beam-inner cyber-chamfer overflow-hidden flex flex-col max-h-[76vh]">
+      <!-- Top Header / Search Input -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-cyan-400/20 bg-slate-950/70 flex items-center gap-3">
+        <span class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/45 flex items-center justify-center text-cyan-300 font-mono text-xs font-black shrink-0" aria-hidden="true">
+          ⌘
+        </span>
+        <div class="flex-1 min-w-0">
+          <label for="cmd-palette-input" id="cmd-palette-title" class="sr-only">
+            Paleta de comandos AETHER-OS
+          </label>
+          <input
+            id="cmd-palette-input"
+            type="text"
+            maxlength="80"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Buscar sección, insignia (Joule, Clean Core, MCP, ADK) o acción..."
+            class="w-full min-h-[48px] bg-transparent text-sm sm:text-base text-white placeholder:text-slate-400 font-mono outline-none"
+          />
+        </div>
+        <button
+          type="button"
+          id="cmd-palette-close-btn"
+          aria-label="Cerrar paleta de comandos"
+          class="min-w-[44px] min-h-[44px] px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white font-mono text-xs font-bold transition-colors flex items-center justify-center shrink-0"
+        >
+          ESC
+        </button>
+      </div>
+
+      <!-- Filtered Action Results -->
+      <div id="cmd-palette-list" class="overflow-y-auto p-2.5 sm:p-3 space-y-1.5 font-mono text-xs sm:text-sm" role="listbox" aria-label="Resultados de comandos">
+        <!-- Populated dynamically from lightweight static catalog -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="cmd-palette-empty" class="hidden p-8 text-center font-mono text-xs text-slate-400">
+        Sin coincidencias. Prueba con <span class="text-cyan-300">Joule</span>, <span class="text-cyan-300">Clean Core</span>, <span class="text-cyan-300">MCP</span>, <span class="text-cyan-300">ADK</span> o <span class="text-cyan-300">EdwinOS</span>.
+      </div>
+
+      <!-- Footer Keyboard Hints -->
+      <div class="px-4 py-2.5 border-t border-white/10 bg-slate-950/90 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-slate-400">
+        <div class="flex items-center gap-3">
+          <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">↑↓</kbd> navegar</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">Enter</kbd> ejecutar</span>
+          <span><kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">Esc</kbd> cerrar</span>
+        </div>
+        <span class="text-cyan-300 font-bold tracking-wider">AETHER-OS v4.0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface PaletteItem {
+    id: string;
+    group: 'Navegación' | 'Credenciales (70)' | 'Acciones del Sistema';
+    label: string;
+    hint: string;
+    keywords: string;
+    badge: string;
+    action: () => void;
+  }
+
+  const modal = document.getElementById('command-palette-modal');
+  const input = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
+  const listEl = document.getElementById('cmd-palette-list');
+  const emptyEl = document.getElementById('cmd-palette-empty');
+  const closeBtn = document.getElementById('cmd-palette-close-btn');
+
+  let lastTrigger: HTMLElement | null = null;
+  let activeIndex = 0;
+  let currentItems: PaletteItem[] = [];
+
+  function jumpToSection(hash: string) {
+    closePalette();
+    const target = document.querySelector(hash);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.location.hash = hash;
+    }
+  }
+
+  function filterCreds(detail: { track?: string; query?: string }) {
+    closePalette();
+    const section = document.getElementById('credenciales');
+    section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.dispatchEvent(new CustomEvent('edwin-filter-credentials', { detail }));
+  }
+
+  const catalog: PaletteItem[] = [
+    // Navigation (9 sectors)
+    { id: 'nav-home', group: 'Navegación', label: '00 // Inicio — Portal Principal', hint: '#home', keywords: 'inicio home hero portada', badge: 'SEC', action: () => jumpToSection('#home') },
+    { id: 'nav-bridge', group: 'Navegación', label: '02 // Puente SAP & Inteligencia Artificial', hint: '#bridge', keywords: 'puente bridge sap ia etl pipeline clinica', badge: 'SEC', action: () => jumpToSection('#bridge') },
+    { id: 'nav-projects', group: 'Navegación', label: '03 // Proyectos Destacados (RIA & 6 sistemas)', hint: '#projects', keywords: 'proyectos projects ria capesync github', badge: 'SEC', action: () => jumpToSection('#projects') },
+    { id: 'nav-exp', group: 'Navegación', label: '04 // Experiencia (17 intervenciones SEIDOR)', hint: '#experience', keywords: 'experiencia seidor mineria salud banca', badge: 'SEC', action: () => jumpToSection('#experience') },
+    { id: 'nav-skills', group: 'Navegación', label: '05 // Radar & Stack Técnico', hint: '#skills', keywords: 'skills stack radar fico mm ps python', badge: 'SEC', action: () => jumpToSection('#skills') },
+    { id: 'nav-creds', group: 'Navegación', label: '06 // Bóveda de 70 Credenciales', hint: '#credenciales', keywords: 'credenciales insignias badges certificados', badge: 'SEC', action: () => jumpToSection('#credenciales') },
+    { id: 'nav-edu', group: 'Navegación', label: '07 // Formación Académica', hint: '#formacion', keywords: 'formacion educacion usil byu britanico', badge: 'SEC', action: () => jumpToSection('#formacion') },
+    { id: 'nav-human', group: 'Navegación', label: '08 // Más Allá del Código', hint: '#human', keywords: 'humano danza voluntariado liderazgo', badge: 'SEC', action: () => jumpToSection('#human') },
+    { id: 'nav-contact', group: 'Navegación', label: '09 // Contacto Directo & Enlace', hint: '#contact', keywords: 'contacto correo email whatsapp linkedin', badge: 'SEC', action: () => jumpToSection('#contact') },
+
+    // Quick Credential Filters (zero import of credentials.ts)
+    { id: 'cred-sap-ai', group: 'Credenciales (70)', label: 'Filtrar: SAP Business AI & Joule (9)', hint: 'sap-ai', keywords: 'joule business ai sap studio', badge: 'BADGE', action: () => filterCreds({ track: 'sap-ai', query: '' }) },
+    { id: 'cred-clean-core', group: 'Credenciales (70)', label: 'Filtrar: Clean Core, Cloud ERP & Cloud ALM (14)', hint: 'sap-cloud-alm', keywords: 'clean core cloud alm dtv migration', badge: 'BADGE', action: () => filterCreds({ track: 'sap-cloud-alm', query: '' }) },
+    { id: 'cred-anthropic', group: 'Credenciales (70)', label: 'Filtrar: Anthropic Academy · MCP & Claude (11)', hint: 'anthropic-ai', keywords: 'anthropic claude mcp api code evals', badge: 'BADGE', action: () => filterCreds({ track: 'anthropic-ai', query: '' }) },
+    { id: 'cred-google', group: 'Credenciales (70)', label: 'Filtrar: Google Cloud · ADK & GenAI (6)', hint: 'google-ai', keywords: 'google adk gemini agent memory responsible', badge: 'BADGE', action: () => filterCreds({ track: 'google-ai', query: '' }) },
+    { id: 'cred-joule', group: 'Credenciales (70)', label: 'Buscar "Joule" en las 70 credenciales', hint: 'query: joule', keywords: 'joule studio agentes financieros', badge: 'SEARCH', action: () => filterCreds({ track: 'all', query: 'joule' }) },
+    { id: 'cred-all', group: 'Credenciales (70)', label: 'Ver Catálogo Completo (70 credenciales)', hint: 'all', keywords: 'todas catalogo completo 70 pmi', badge: 'ALL', action: () => filterCreds({ track: 'all', query: '' }) },
+
+    // System Actions
+    {
+      id: 'act-terminal',
+      group: 'Acciones del Sistema',
+      label: 'Abrir Consola Terminal EdwinOS v4.0.0',
+      hint: 'CLI',
+      keywords: 'terminal consola edwinos cli help certs',
+      badge: 'SYS',
+      action: () => {
+        closePalette();
+        window.dispatchEvent(new CustomEvent('toggle-edwin-terminal'));
+      }
+    },
+    {
+      id: 'act-copy-email',
+      group: 'Acciones del Sistema',
+      label: 'Copiar correo: ejuniorfloress@gmail.com',
+      hint: 'clipboard',
+      keywords: 'copiar correo email mail',
+      badge: 'COPY',
+      action: () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText('ejuniorfloress@gmail.com').catch(() => {});
+        }
+        window.dispatchEvent(new CustomEvent('edwin-show-copy-toast'));
+        closePalette();
+      }
+    },
+    {
+      id: 'act-wa',
+      group: 'Acciones del Sistema',
+      label: 'Abrir WhatsApp Directo',
+      hint: 'externo',
+      keywords: 'whatsapp chat mensaje telefono',
+      badge: 'EXT',
+      action: () => {
+        closePalette();
+        window.open('https://wa.me/51910193590', '_blank', 'noopener,noreferrer');
+      }
+    },
+    {
+      id: 'act-linkedin',
+      group: 'Acciones del Sistema',
+      label: 'Abrir Perfil de LinkedIn',
+      hint: 'externo',
+      keywords: 'linkedin red profesional perfil',
+      badge: 'EXT',
+      action: () => {
+        closePalette();
+        window.open('https://www.linkedin.com/in/edwinflores19/', '_blank', 'noopener,noreferrer');
+      }
+    },
+    {
+      id: 'act-github',
+      group: 'Acciones del Sistema',
+      label: 'Abrir Perfil de GitHub',
+      hint: 'externo',
+      keywords: 'github codigo repositorios',
+      badge: 'EXT',
+      action: () => {
+        closePalette();
+        window.open('https://github.com/EdwinFlores19', '_blank', 'noopener,noreferrer');
+      }
+    }
+  ];
+
+  function renderList(query = '') {
+    if (!listEl || !emptyEl) return;
+    const q = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    currentItems = q
+      ? catalog.filter((item) => {
+          const hay = `${item.label} ${item.group} ${item.hint} ${item.keywords}`.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+          return hay.includes(q);
+        })
+      : catalog;
+
+    if (activeIndex >= currentItems.length) activeIndex = 0;
+    listEl.innerHTML = '';
+
+    if (currentItems.length === 0) {
+      emptyEl.classList.remove('hidden');
+      return;
+    }
+    emptyEl.classList.add('hidden');
+
+    let lastGroup = '';
+    currentItems.forEach((item, idx) => {
+      if (item.group !== lastGroup) {
+        lastGroup = item.group;
+        const header = document.createElement('div');
+        header.className = 'px-3 pt-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-400/80';
+        header.textContent = item.group;
+        listEl.appendChild(header);
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', idx === activeIndex ? 'true' : 'false');
+      btn.dataset.idx = String(idx);
+      btn.className = `w-full min-h-[44px] px-3 py-2.5 rounded-xl flex items-center justify-between gap-3 text-left transition-all ${
+        idx === activeIndex
+          ? 'bg-cyan-500/20 border border-cyan-400/60 text-white shadow-[0_0_20px_-8px_rgba(0,243,255,0.65)]'
+          : 'border border-transparent text-slate-200 hover:bg-white/5 hover:border-white/10'
+      }`;
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-2.5 min-w-0';
+
+      const pill = document.createElement('span');
+      pill.className = `px-2 py-0.5 rounded text-[9px] font-black tracking-wider shrink-0 ${
+        item.badge === 'BADGE'
+          ? 'bg-amber-500/20 text-amber-300 border border-amber-400/40'
+          : item.badge === 'SYS' || item.badge === 'COPY'
+          ? 'bg-purple-500/20 text-purple-200 border border-purple-400/40'
+          : 'bg-cyan-500/15 text-cyan-300 border border-cyan-400/35'
+      }`;
+      pill.textContent = item.badge;
+
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'truncate font-medium';
+      labelSpan.textContent = item.label;
+
+      left.appendChild(pill);
+      left.appendChild(labelSpan);
+
+      const hintSpan = document.createElement('span');
+      hintSpan.className = 'text-[10px] text-slate-400 shrink-0 hidden sm:inline';
+      hintSpan.textContent = item.hint;
+
+      btn.appendChild(left);
+      btn.appendChild(hintSpan);
+
+      btn.addEventListener('mouseenter', () => {
+        activeIndex = idx;
+        updateActiveHighlight();
+      });
+      btn.addEventListener('click', () => {
+        item.action();
+      });
+
+      listEl.appendChild(btn);
+    });
+  }
+
+  function updateActiveHighlight() {
+    const buttons = listEl?.querySelectorAll<HTMLButtonElement>('button[role="option"]');
+    buttons?.forEach((btn) => {
+      const idx = Number(btn.dataset.idx);
+      const isSelected = idx === activeIndex;
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      if (isSelected) {
+        btn.classList.add('bg-cyan-500/20', 'border-cyan-400/60', 'text-white');
+        btn.classList.remove('border-transparent', 'text-slate-200');
+        btn.scrollIntoView({ block: 'nearest' });
+      } else {
+        btn.classList.remove('bg-cyan-500/20', 'border-cyan-400/60', 'text-white');
+        btn.classList.add('border-transparent', 'text-slate-200');
+      }
+    });
+  }
+
+  function openPalette() {
+    if (!modal) return;
+    if (!modal.classList.contains('hidden')) {
+      closePalette();
+      return;
+    }
+    lastTrigger = document.activeElement as HTMLElement | null;
+    modal.classList.remove('hidden');
+    activeIndex = 0;
+    if (input) input.value = '';
+    renderList('');
+    window.setTimeout(() => input?.focus(), 40);
+  }
+
+  function closePalette() {
+    if (!modal || modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    lastTrigger?.focus();
+  }
+
+  window.addEventListener('toggle-command-palette', openPalette);
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openPalette();
+      return;
+    }
+    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+      e.preventDefault();
+      closePalette();
+    }
+  });
+
+  closeBtn?.addEventListener('click', closePalette);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closePalette();
+  });
+
+  input?.addEventListener('input', () => {
+    activeIndex = 0;
+    renderList(input.value);
+  });
+
+  input?.addEventListener('keydown', (e) => {
+    if (currentItems.length === 0) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIndex = (activeIndex + 1) % currentItems.length;
+      updateActiveHighlight();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIndex = (activeIndex - 1 + currentItems.length) % currentItems.length;
+      updateActiveHighlight();
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      currentItems[activeIndex]?.action();
+    }
+  });
+</script>

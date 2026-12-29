@@ -1,6 +1,15 @@
 ---
-// TechStackMatrix.astro - Modular Spatial HUD Capabilities Matrix (source of truth: CV)
+// TechStackMatrix.astro - Hexagonal Capability Radar + Modular Spatial HUD Matrix (source of truth: CV)
 import { skillCategories } from '../data/skills';
+
+const pillars = [
+  { code: 'P1', name: 'Núcleo SAP', detail: 'FI/CO · MM · PS · 4 M', color: 'text-cyan-300', dot: 'bg-cyan-400' },
+  { code: 'P2', name: 'Integración & Basis', detail: 'QM · PP · EWM · Basis', color: 'text-amber-300', dot: 'bg-amber-400' },
+  { code: 'P3', name: 'Delivery & Clean Core', detail: 'Cloud ALM · Activate', color: 'text-emerald-300', dot: 'bg-emerald-400' },
+  { code: 'P4', name: 'Procesos & Localización', detail: 'R2R · P2P · PE / MX', color: 'text-purple-300', dot: 'bg-purple-400' },
+  { code: 'P5', name: 'Datos & Python ETL', detail: 'Python · SQL · -80 %', color: 'text-pink-300', dot: 'bg-pink-400' },
+  { code: 'P6', name: 'IA Agéntica', detail: 'Joule · MCP · ADK', color: 'text-sky-300', dot: 'bg-sky-400' },
+];
 
 const accent = {
   cyan: {
@@ -44,25 +53,110 @@ const accent = {
         <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
         <span>05 // Matriz de Dominio Técnico</span>
       </div>
-      <h2 id="skills-title" class="text-3xl sm:text-4xl md:text-5xl font-bold font-display text-white tracking-tight">
+      <h2 id="skills-title" class="text-3xl sm:text-4xl md:text-5xl font-bold font-tech uppercase tracking-wide text-white">
         Stack <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-amber-300">Funcional &amp; Técnico</span>
       </h2>
       <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
-        Profundidad funcional en SAP S/4HANA (FI/CO, MM, PS) combinada con Python, datos y agentes de IA. Los módulos y herramientas listados provienen de proyectos reales de la sección de experiencia.
+        Profundidad funcional en SAP S/4HANA (FI/CO, MM, PS) combinada con Python, datos y agentes de IA. Cada módulo y herramienta proviene de proyectos reales verificables en experiencia.
       </p>
     </div>
 
+    <!-- Hexagonal 6-Pillar Architecture Radar (Zero invented percentages) -->
+    <div class="hud-corners cyber-chamfer glass-panel radar-grid p-5 sm:p-8 border border-cyan-500/30 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left: Custom Inline SVG Hexagonal Radar -->
+      <div class="lg:col-span-5 flex items-center justify-center">
+        <svg class="w-full max-w-[360px] h-auto" viewBox="-26 0 372 280" fill="none" role="img" aria-label="Diagrama hexagonal de los 6 pilares de competencia SAP S/4HANA e Inteligencia Artificial">
+          <defs>
+            <linearGradient id="hex-fill-v4" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(0,243,255,0.28)" />
+              <stop offset="50%" stop-color="rgba(168,85,247,0.24)" />
+              <stop offset="100%" stop-color="rgba(251,191,36,0.22)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Concentric Hexagonal Rings -->
+          <polygon points="160,24 256,80 256,192 160,248 64,192 64,80" stroke="rgba(0,243,255,0.22)" stroke-width="1" />
+          <polygon points="160,54 230,95 230,177 160,218 90,177 90,95" stroke="rgba(168,85,247,0.26)" stroke-width="1" stroke-dasharray="4 4" />
+          <polygon points="160,84 204,110 204,162 160,188 116,162 116,110" stroke="rgba(56,189,248,0.28)" stroke-width="1" />
+
+          <!-- Radial Spokes -->
+          <line x1="160" y1="136" x2="160" y2="24" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+          <line x1="160" y1="136" x2="256" y2="80" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+          <line x1="160" y1="136" x2="256" y2="192" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+          <line x1="160" y1="136" x2="160" y2="248" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+          <line x1="160" y1="136" x2="64" y2="192" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+          <line x1="160" y1="136" x2="64" y2="80" stroke="rgba(148,163,184,0.25)" stroke-width="1" />
+
+          <!-- Balanced Architecture Polygon (All 6 Verified Pillars) -->
+          <polygon points="160,36 244,87 244,185 160,236 76,185 76,87" fill="url(#hex-fill-v4)" stroke="#00f3ff" stroke-width="2" />
+
+          <!-- Center Core Node -->
+          <circle cx="160" cy="136" r="30" fill="#040916" stroke="rgba(0,243,255,0.65)" stroke-width="1.5" />
+          <text x="160" y="133" text-anchor="middle" fill="#ffffff" font-size="9.5" font-family="Chakra Petch, sans-serif" font-weight="700">S/4HANA</text>
+          <text x="160" y="146" text-anchor="middle" fill="#67e8f9" font-size="8.5" font-family="JetBrains Mono, monospace" font-weight="700">× AI</text>
+
+          <!-- 6 Vertex Nodes & Codes -->
+          <circle cx="160" cy="36" r="5" fill="#00f3ff" />
+          <text x="160" y="16" text-anchor="middle" fill="#67e8f9" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">P1 · SAP CORE</text>
+
+          <circle cx="244" cy="87" r="5" fill="#fbbf24" />
+          <text x="264" y="76" text-anchor="start" fill="#fde68a" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">P2 · BASIS</text>
+
+          <circle cx="244" cy="185" r="5" fill="#34d399" />
+          <text x="264" y="200" text-anchor="start" fill="#a7f3d0" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">P3 · ALM</text>
+
+          <circle cx="160" cy="236" r="5" fill="#a855f7" />
+          <text x="160" y="266" text-anchor="middle" fill="#e9d5ff" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">P4 · R2R / P2P</text>
+
+          <circle cx="76" cy="185" r="5" fill="#f472b6" />
+          <text x="56" y="200" text-anchor="end" fill="#fbcfe8" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">P5 · ETL</text>
+
+          <circle cx="76" cy="87" r="5" fill="#38bdf8" />
+          <text x="56" y="76" text-anchor="end" fill="#bae6fd" font-size="9" font-family="JetBrains Mono, monospace" font-weight="700">P6 · AI OPS</text>
+        </svg>
+      </div>
+
+      <!-- Right: Factual 6-Pillar Legend -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="space-y-2">
+          <span class="text-[11px] font-mono text-cyan-300 font-bold uppercase tracking-[0.2em]">Arquitectura Hexagonal de Capacidades</span>
+          <h3 class="text-xl sm:text-2xl font-bold font-tech uppercase tracking-wide text-white">
+            Seis pilares verificados en proyectos reales
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Sin porcentajes subjetivos: cada eje representa experiencia desplegada en clientes y respaldada por credenciales oficiales de SAP Learning, Anthropic, Google Cloud y PMI.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono">
+          {pillars.map((p) => (
+            <div class="p-3.5 rounded-xl bg-[#040915]/85 border border-white/10 hover:border-cyan-400/40 transition-colors flex items-start gap-3">
+              <span class={`w-2.5 h-2.5 rounded-full mt-1 shrink-0 ${p.dot}`}></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class={`text-[10px] font-bold tracking-widest ${p.color}`}>{p.code}</span>
+                  <span class="text-xs font-bold text-white truncate">{p.name}</span>
+                </div>
+                <span class="text-[11px] text-slate-300 block mt-0.5">{p.detail}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Modular Capability Decks -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7">
       {skillCategories.map((cat, idx) => {
         const a = accent[cat.accent];
         return (
-          <article class="hud-card hud-corners glass-panel glass-panel-hover rounded-3xl p-5 sm:p-7 border border-white/10 hover:border-cyan-400/45 transition-all duration-300 space-y-5">
+          <article class="hud-card hud-corners cyber-chamfer glass-panel glass-panel-hover p-5 sm:p-7 border border-white/10 hover:border-cyan-400/45 transition-all duration-300 space-y-5">
             <header class="border-b border-white/10 pb-4 space-y-2.5">
               <div class="flex items-center justify-between">
                 <div class={`h-[2px] w-12 rounded-full ${a.bar}`}></div>
                 <span class={`text-[10px] font-mono font-bold tracking-[0.2em] ${a.code}`}>MOD_0{idx + 1}</span>
               </div>
-              <h3 class="text-xl sm:text-2xl font-bold text-white font-display flex items-center gap-2.5">
+              <h3 class="text-xl sm:text-2xl font-bold text-white font-tech uppercase tracking-wide flex items-center gap-2.5">
                 <span class={`w-2 h-2 rounded-full ${a.dot}`} aria-hidden="true"></span>
                 {cat.title}
               </h3>

@@ -1,0 +1,79 @@
+---
+// HudSideRail.astro - Vertical Telemetry Sector Rail (Visible on 2xl+ widescreens)
+const sectors = [
+  { code: '00', id: 'home', label: 'Inicio' },
+  { code: '02', id: 'bridge', label: 'Puente IA' },
+  { code: '03', id: 'projects', label: 'Proyectos' },
+  { code: '04', id: 'experience', label: 'Experiencia' },
+  { code: '05', id: 'skills', label: 'Skills' },
+  { code: '06', id: 'credenciales', label: '70 Badges' },
+  { code: '07', id: 'formacion', label: 'Formación' },
+  { code: '08', id: 'human', label: 'Humano' },
+  { code: '09', id: 'contact', label: 'Contacto' },
+];
+---
+
+<aside
+  aria-label="Riel de telemetría de secciones"
+  class="hidden 2xl:flex fixed right-4 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-0.5 pointer-events-none"
+>
+  <div class="pointer-events-auto relative flex flex-col items-end gap-0.5 py-2 px-1 rounded-2xl bg-[#040916]/75 border border-cyan-400/20 backdrop-blur-xl shadow-[0_0_24px_-6px_rgba(0,243,255,0.22)]">
+    <!-- Vertical Laser Guide -->
+    <span class="pointer-events-none absolute right-[17px] top-6 bottom-6 w-px bg-gradient-to-b from-transparent via-cyan-400/35 to-transparent" aria-hidden="true"></span>
+
+    {sectors.map((s) => (
+      <a
+        href={`#${s.id}`}
+        data-rail-id={s.id}
+        class="hud-rail-link group relative min-w-[44px] min-h-[44px] px-2 flex items-center justify-end gap-2 rounded-xl font-mono text-[10px] text-slate-400 hover:text-cyan-300 transition-all"
+        title={`${s.code} // ${s.label}`}
+      >
+        <span class="opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all px-2 py-0.5 rounded bg-slate-950/90 border border-cyan-400/35 text-[10px] font-bold text-cyan-200 whitespace-nowrap pointer-events-none">
+          {s.label}
+        </span>
+        <span class="hud-rail-code font-bold tracking-wider">{s.code}</span>
+        <span class="hud-rail-dot w-2 h-2 rounded-full bg-slate-600 border border-cyan-400/35 transition-all shrink-0"></span>
+      </a>
+    ))}
+  </div>
+</aside>
+
+<script>
+  const railLinks = document.querySelectorAll<HTMLAnchorElement>('.hud-rail-link');
+  const sections = document.querySelectorAll<HTMLElement>('section[id]');
+
+  function setActiveRail(id: string) {
+    railLinks.forEach((link) => {
+      const isActive = link.dataset.railId === id;
+      const dot = link.querySelector('.hud-rail-dot');
+      const code = link.querySelector('.hud-rail-code');
+      if (isActive) {
+        link.classList.add('text-cyan-300', 'bg-cyan-500/10');
+        link.classList.remove('text-slate-400');
+        dot?.classList.add('bg-cyan-400', 'scale-125', 'shadow-[0_0_10px_rgba(0,243,255,0.95)]');
+        dot?.classList.remove('bg-slate-600');
+        code?.classList.add('text-cyan-300');
+      } else {
+        link.classList.remove('text-cyan-300', 'bg-cyan-500/10');
+        link.classList.add('text-slate-400');
+        dot?.classList.remove('bg-cyan-400', 'scale-125', 'shadow-[0_0_10px_rgba(0,243,255,0.95)]');
+        dot?.classList.add('bg-slate-600');
+        code?.classList.remove('text-cyan-300');
+      }
+    });
+  }
+
+  if (sections.length > 0 && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && entry.target.id) {
+            setActiveRail(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-20% 0px -65% 0px' }
+    );
+    sections.forEach((s) => observer.observe(s));
+  }
+</script>

@@ -28,6 +28,7 @@ export default {
         sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'Fira Code', 'monospace'],
         display: ['"Space Grotesk"', 'Outfit', 'sans-serif'],
+        tech: ['"Chakra Petch"', '"Space Grotesk"', 'Outfit', 'sans-serif'],
       },
       boxShadow: {
         'neon-cyan': '0 0 28px rgba(0, 243, 255, 0.32)',
@@ -47,6 +48,8 @@ export default {
         'orbit-slow': 'orbitSlow 48s linear infinite',
         'orbit-reverse': 'orbitSlow 64s linear infinite reverse',
         'beam-pulse': 'beamPulse 2.4s ease-in-out infinite',
+        'beam-spin': 'beamSpin 7s linear infinite',
+        'horizon-drift': 'horizonDrift 10s linear infinite',
       },
       keyframes: {
         pulseGlow: {

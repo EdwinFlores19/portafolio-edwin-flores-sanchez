@@ -1,11 +1,12 @@
 ﻿---
-// ExperienceTimeline.astro - Interactive Enterprise Career Timeline with 17+ Projects
+// ExperienceTimeline.astro - 2-Tier Mission Control Enterprise Career Deck (17 Interventions)
 import { experiences } from '../data/experience';
 import { profile } from '../data/profile';
 
 const seidor = experiences[0];
 const unjfsc = experiences[1];
 const industries = [...new Set(seidor.projects.map(p => p.industry))];
+const activeOps = seidor.projects.filter(p => p.period.includes('Actualidad'));
 ---
 
 <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden">
@@ -17,9 +18,9 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
       <div class="space-y-3 max-w-2xl">
         <div class="hud-telemetry-pill text-cyan-300">
           <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
-          <span>04 // Despliegues Enterprise</span>
+          <span>04 // Mission Control · Enterprise</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-display text-white tracking-tight">
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-tech uppercase tracking-wide text-white">
           Experiencia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-purple-300">Profesional</span>
         </h2>
         <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
@@ -28,21 +29,21 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
       </div>
 
       <!-- Quick Stats Tag -->
-      <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyan-500/30 flex items-center gap-5 font-mono">
+      <div class="cyber-chamfer-sm glass-panel p-4 sm:p-5 border border-cyan-500/35 flex items-center gap-5 font-mono">
         <div>
-          <span class="block text-2xl sm:text-3xl font-black text-cyan-400">{profile.stats.interventions}</span>
+          <span class="block text-2xl sm:text-3xl font-bold font-tech text-cyan-300">{profile.stats.interventions}</span>
           <span class="block text-xs text-slate-300 uppercase font-semibold">Intervenciones</span>
         </div>
         <div class="w-px h-10 bg-white/15"></div>
         <div>
-          <span class="block text-2xl sm:text-3xl font-black text-purple-400">{profile.stats.recordsMigrated}</span>
+          <span class="block text-2xl sm:text-3xl font-bold font-tech text-purple-300">{profile.stats.recordsMigrated}</span>
           <span class="block text-xs text-slate-300 uppercase font-semibold">Registros migrados</span>
         </div>
       </div>
     </div>
 
     <!-- Main Company Spotlight: SEIDOR Consulting -->
-    <div class="hud-corners glass-panel radar-grid rounded-3xl p-6 sm:p-8 lg:p-10 border border-cyan-500/35 shadow-2xl relative overflow-hidden">
+    <div class="hud-corners cyber-chamfer glass-panel radar-grid p-5 sm:p-8 lg:p-10 border border-cyan-500/35 shadow-2xl relative overflow-hidden">
       
       <!-- Ambient Glow -->
       <div class="absolute -top-20 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -51,13 +52,13 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-6 border-b border-white/10">
         <div class="flex items-center gap-4">
           <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 p-[2px] shadow-neon-cyan/30 shrink-0">
-            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center font-mono font-black text-cyan-400 text-2xl">
+            <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center font-tech font-bold text-cyan-300 text-2xl">
               S
             </div>
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
-              <h3 class="text-2xl sm:text-3xl font-black text-white font-display">{seidor.company}</h3>
+              <h3 class="text-2xl sm:text-3xl font-bold text-white font-tech uppercase tracking-wide">{seidor.company}</h3>
               <span class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                 Puesto Actual
               </span>
@@ -72,21 +73,55 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
         </div>
       </div>
 
-      <!-- Filter by Industry Pills (Enhanced readability & >=44px touch targets) -->
-      <div class="py-6 flex items-center gap-2 font-mono text-xs sm:text-sm overflow-x-auto no-scrollbar max-w-full pb-1 flex-nowrap md:flex-wrap" id="exp-filters">
+      <!-- ACTIVE OPERATIONS SPOTLIGHT BAND -->
+      <div class="my-6 p-4 sm:p-5 rounded-2xl bg-emerald-950/25 border border-emerald-400/35 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+          <span class="inline-flex items-center gap-2 text-emerald-300 font-bold uppercase tracking-[0.18em]">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Operaciones Activas en Curso ({activeOps.length})
+          </span>
+          <span class="text-slate-400">PROYECTOS EN PARALELO</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {activeOps.map((op) => (
+            <div class="p-3.5 rounded-xl bg-[#040a16]/85 border border-emerald-500/30 flex flex-col gap-1">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-sm font-bold font-tech text-white uppercase tracking-wide">{op.client}</span>
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 uppercase">
+                  En Curso
+                </span>
+              </div>
+              <span class="text-xs font-mono text-cyan-300">{op.role}</span>
+              <span class="text-[11px] font-mono text-slate-400">{op.period} · {op.modules.join(' · ')}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Filter by Industry Pills -->
+      <div class="py-4 flex items-center gap-2 font-mono text-xs sm:text-sm overflow-x-auto no-scrollbar max-w-full pb-1 flex-nowrap md:flex-wrap" id="exp-filters">
         <span class="text-slate-300 mr-1 text-xs uppercase tracking-wider font-bold shrink-0">Industria:</span>
-        <button data-industry="all" class="exp-filter-btn active shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-cyan-400 text-slate-950 font-bold shadow-neon-cyan transition-all">Todas</button>
+        <button data-industry="all" class="exp-filter-btn active shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-cyan-400 text-slate-950 font-bold shadow-neon-cyan transition-all">Todas ({seidor.projects.length})</button>
         {industries.map(ind => (
           <button data-industry={ind} class="exp-filter-btn shrink-0 px-3.5 py-2.5 min-h-[44px] rounded-xl glass-panel text-slate-200 hover:text-white font-semibold transition-all">{ind}</button>
         ))}
       </div>
 
-      <!-- Projects Grid Inside Seidor -->
+      <!-- Status Bar -->
+      <div class="pb-4 font-mono text-xs text-cyan-300 flex flex-wrap items-center justify-between gap-2">
+        <p id="exp-status-text" role="status" aria-live="polite" class="font-semibold">
+          Mostrando 6 intervenciones más recientes de {seidor.projects.length} totales
+        </p>
+        <span class="text-[11px] text-slate-400">Selecciona cualquier industria para consultar las {seidor.projects.length} intervenciones</span>
+      </div>
+
+      <!-- Projects Grid Inside Seidor (Top 6 by default, 1-click full 17 archive) -->
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6" id="experience-cards-grid">
         {seidor.projects.map((proj, idx) => (
           <div
-            class="exp-project-card hud-card glass-panel rounded-3xl p-5 sm:p-6 border border-white/10 hover:border-cyan-400/55 transition-all duration-300 flex flex-col justify-between space-y-4 group bg-[#060c1b]/88"
+            class={`exp-project-card hud-card cyber-chamfer-sm glass-panel p-5 sm:p-6 border border-white/10 hover:border-cyan-400/55 transition-all duration-300 flex flex-col justify-between space-y-4 group bg-[#060c1b]/88 ${idx >= 6 ? 'hidden' : ''}`}
             data-industry={proj.industry}
+            data-extra={idx >= 6 ? 'true' : 'false'}
           >
             <div class="space-y-3.5">
               <!-- Index & Active Telemetry Row -->
@@ -100,7 +135,7 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
                 )}
               </div>
               <!-- Top Row: Client & Industry Badge -->
-              <div class="flex items-center justify-between">
+              <div class="flex items-center justify-between gap-2">
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-bold bg-white/5 text-cyan-300 border border-cyan-500/40 uppercase">
                   {proj.industry}
                 </span>
@@ -109,7 +144,7 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
 
               <!-- Client Title & Role -->
               <div>
-                <h4 class="text-xl font-black text-white font-display group-hover:text-cyan-300 transition-colors">
+                <h4 class="text-lg sm:text-xl font-bold text-white font-tech uppercase tracking-wide group-hover:text-cyan-300 transition-colors">
                   {proj.client}
                 </h4>
                 <p class="text-xs sm:text-sm font-mono font-bold text-slate-200 mt-0.5">{proj.role}</p>
@@ -122,7 +157,7 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
                 </div>
               )}
 
-              <!-- Description list (Enlarged and high contrast) -->
+              <!-- Description list -->
               <ul class="space-y-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
                 {proj.description.map(d => (
                   <li class="flex items-start gap-2">
@@ -151,13 +186,26 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
         ))}
       </div>
 
+      <!-- 2-Tier Expand / Collapse Archive Control -->
+      <div class="pt-8 flex justify-center">
+        <button
+          type="button"
+          id="exp-toggle-all-btn"
+          aria-expanded="false"
+          class="btn-cyber-sheen min-h-[48px] px-6 sm:px-8 py-3.5 rounded-2xl glass-panel border border-cyan-400/50 hover:border-cyan-300 hover:bg-cyan-950/50 text-cyan-200 hover:text-white font-mono text-xs sm:text-sm font-black shadow-neon-cyan/20 transition-all flex items-center gap-2.5"
+        >
+          <span id="exp-toggle-label">Desplegar Archivo Completo ({seidor.projects.length} intervenciones SAP)</span>
+          <span id="exp-toggle-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
+
     </div>
 
     <!-- Previous Experience: UNJFSC -->
-    <div class="hud-card hud-corners glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
+    <div class="hud-card hud-corners cyber-chamfer glass-panel p-6 sm:p-8 border border-white/10">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
         <div>
-          <h3 class="text-xl font-bold text-white font-display">{unjfsc.company}</h3>
+          <h3 class="text-xl font-bold text-white font-tech uppercase tracking-wide">{unjfsc.company}</h3>
           <p class="text-sm text-slate-300 font-mono mt-0.5">{unjfsc.roleTitle} • {unjfsc.location}</p>
         </div>
         <span class="text-xs sm:text-sm font-mono text-slate-300 px-3.5 py-1.5 rounded-xl bg-white/5 self-start sm:self-auto font-medium">{unjfsc.period}</span>
@@ -171,29 +219,85 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
 </section>
 
 <script>
-  // Filter Experience by Industry
-  const expBtns = document.querySelectorAll('.exp-filter-btn');
-  const expCards = document.querySelectorAll('.exp-project-card');
+  const expBtns = document.querySelectorAll<HTMLButtonElement>('.exp-filter-btn');
+  const expCards = document.querySelectorAll<HTMLElement>('.exp-project-card');
+  const toggleBtn = document.getElementById('exp-toggle-all-btn');
+  const toggleLabel = document.getElementById('exp-toggle-label');
+  const toggleArrow = document.getElementById('exp-toggle-arrow');
+  const statusEl = document.getElementById('exp-status-text');
 
-  expBtns.forEach(btn => {
+  let activeIndustry = 'all';
+  let isExpanded = false;
+  const totalCount = expCards.length;
+
+  function renderExperience() {
+    let visible = 0;
+
+    expCards.forEach((card) => {
+      const cardInd = card.getAttribute('data-industry') || '';
+      const isExtra = card.getAttribute('data-extra') === 'true';
+
+      if (activeIndustry !== 'all') {
+        if (cardInd === activeIndustry) {
+          card.classList.remove('hidden');
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.classList.add('hidden');
+          card.style.display = 'none';
+        }
+      } else {
+        if (!isExtra || isExpanded) {
+          card.classList.remove('hidden');
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.classList.add('hidden');
+          card.style.display = 'none';
+        }
+      }
+    });
+
+    if (statusEl) {
+      if (activeIndustry !== 'all') {
+        statusEl.textContent = `Mostrando ${visible} de ${totalCount} intervenciones en el sector ${activeIndustry}`;
+      } else if (isExpanded) {
+        statusEl.textContent = `Mostrando el archivo completo: ${visible} intervenciones SAP en SEIDOR`;
+      } else {
+        statusEl.textContent = `Mostrando ${visible} intervenciones más recientes de ${totalCount} totales`;
+      }
+    }
+
+    if (toggleBtn && toggleLabel && toggleArrow) {
+      if (activeIndustry !== 'all') {
+        toggleBtn.classList.add('hidden');
+      } else {
+        toggleBtn.classList.remove('hidden');
+        toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
+        toggleLabel.textContent = isExpanded
+          ? 'Contraer a Top 6 Destacadas'
+          : `Desplegar Archivo Completo (${totalCount} intervenciones SAP)`;
+        toggleArrow.textContent = isExpanded ? '↑' : '↓';
+      }
+    }
+  }
+
+  expBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      expBtns.forEach(b => {
-        b.classList.remove('bg-cyan-400', 'text-slate-950', 'font-bold', 'active');
+      expBtns.forEach((b) => {
+        b.classList.remove('bg-cyan-400', 'text-slate-950', 'font-bold', 'active', 'shadow-neon-cyan');
         b.classList.add('glass-panel', 'text-slate-200');
       });
       btn.classList.remove('glass-panel', 'text-slate-200');
-      btn.classList.add('bg-cyan-400', 'text-slate-950', 'font-bold', 'active');
+      btn.classList.add('bg-cyan-400', 'text-slate-950', 'font-bold', 'active', 'shadow-neon-cyan');
 
-      const ind = btn.getAttribute('data-industry');
-
-      expCards.forEach(card => {
-        const cardInd = card.getAttribute('data-industry');
-        if (ind === 'all' || cardInd === ind) {
-          (card as HTMLElement).style.display = 'flex';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
-      });
+      activeIndustry = btn.getAttribute('data-industry') || 'all';
+      renderExperience();
     });
+  });
+
+  toggleBtn?.addEventListener('click', () => {
+    isExpanded = !isExpanded;
+    renderExperience();
   });
 </script>

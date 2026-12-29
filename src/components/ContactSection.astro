@@ -4,16 +4,17 @@ import { profile } from '../data/profile';
 ---
 
 <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden">
-  <div class="max-w-7xl mx-auto space-y-12">
+  <div class="hud-divider mb-16" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto space-y-12 hud-reveal">
     
     <!-- Section Header -->
     <div class="text-center space-y-4 max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-cyan-500/40 text-cyan-300 text-xs font-mono tracking-widest uppercase shadow-neon-cyan/20">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-        <span>Canal Directo de Comunicación</span>
+      <div class="hud-telemetry-pill text-emerald-300 border-emerald-400/40">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>09 // Canal de Enlace Directo</span>
       </div>
-      <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-display text-white tracking-tight">
-        Iniciemos una <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">Conversación</span>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-display text-white tracking-tight">
+        Iniciemos una <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-purple-300">Conversación</span>
       </h2>
       <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
         ¿Buscas un consultor funcional SAP S/4HANA con visión técnica de vanguardia o deseas impulsar la automatización con IA en tu organización? Conéctate de inmediato.
@@ -31,7 +32,7 @@ import { profile } from '../data/profile';
           href={profile.whatsappLink}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-6 lg:p-7 border border-emerald-500/40 hover:border-emerald-400/80 block group shadow-emerald-500/10"
+          class="hud-card hud-corners glass-panel glass-panel-hover rounded-3xl p-5 sm:p-6 lg:p-7 border border-emerald-500/40 hover:border-emerald-400/80 block group shadow-emerald-500/10"
         >
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 group-hover:scale-110 transition-transform shrink-0">
@@ -50,7 +51,7 @@ import { profile } from '../data/profile';
         <!-- Email Direct Card -->
         <a
           href={`mailto:${profile.email}?subject=Oportunidad%20Profesional%20-%20Edwin%20Flores`}
-          class="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-6 lg:p-7 border border-cyan-500/40 hover:border-cyan-400/80 block group shadow-neon-cyan/10"
+          class="hud-card hud-corners glass-panel glass-panel-hover rounded-3xl p-5 sm:p-6 lg:p-7 border border-cyan-500/40 hover:border-cyan-400/80 block group shadow-neon-cyan/10"
         >
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl bg-cyan-500/20 border border-cyan-500/40 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shrink-0">
@@ -71,7 +72,7 @@ import { profile } from '../data/profile';
           href={profile.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="glass-panel glass-panel-hover rounded-3xl p-5 sm:p-6 lg:p-7 border border-blue-500/40 hover:border-blue-400/80 block group shadow-blue-500/10"
+          class="hud-card hud-corners glass-panel glass-panel-hover rounded-3xl p-5 sm:p-6 lg:p-7 border border-blue-500/40 hover:border-blue-400/80 block group shadow-blue-500/10"
         >
           <div class="flex items-center gap-4">
             <div class="w-14 h-14 rounded-2xl bg-blue-500/20 border border-blue-500/40 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform shrink-0">
@@ -88,7 +89,7 @@ import { profile } from '../data/profile';
         </a>
 
         <!-- Professional References (contact details shared on request) -->
-        <div class="glass-panel rounded-3xl p-5 sm:p-6 border border-purple-500/40 space-y-3 font-mono">
+        <div class="hud-card hud-corners glass-panel rounded-3xl p-5 sm:p-6 border border-purple-500/40 space-y-3 font-mono">
           <div class="flex items-center gap-2 text-purple-300 font-bold uppercase text-xs">
             <span aria-hidden="true">📋</span> Referencias Profesionales
           </div>
@@ -107,7 +108,15 @@ import { profile } from '../data/profile';
       </div>
 
       <!-- Right Column: Interactive Form (7 cols) -->
-      <div class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 border border-white/10 shadow-2xl relative">
+      <div class="lg:col-span-7 hud-corners glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 border border-cyan-500/25 shadow-2xl relative space-y-5">
+        <!-- Technical Form Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10 font-mono text-[11px] text-slate-300">
+          <span class="flex items-center gap-2 text-cyan-300 font-bold tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            STATUS: READY // DIRECT DISPATCH
+          </span>
+          <span class="text-slate-400">LIMA_PE · UTC-5</span>
+        </div>
         
         <form id="contact-form" class="space-y-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -169,7 +178,7 @@ import { profile } from '../data/profile';
             <button
               type="submit"
               id="send-email-btn"
-              class="w-full py-3.5 sm:py-4 rounded-2xl text-xs sm:text-sm font-black font-mono text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-white shadow-neon-cyan transition-all duration-300 active:scale-95 flex items-center justify-center gap-2"
+              class="btn-cyber-sheen w-full min-h-[48px] py-3.5 sm:py-4 rounded-2xl text-xs sm:text-sm font-black font-mono text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-cyan-300 hover:from-cyan-300 hover:to-white shadow-neon-cyan transition-all duration-300 active:scale-95 flex items-center justify-center gap-2"
             >
               <span>ENVIAR POR CORREO</span>
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>

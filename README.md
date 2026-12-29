@@ -12,7 +12,7 @@ Sitio estático construido con **Astro 5 + Tailwind CSS**, desplegado en GitHub 
   - `skills.ts` dominio técnico por área
   - `credentials.ts` bóveda de 70 credenciales e insignias digitales verificadas (SAP Learning, Anthropic Academy, Google Skills y PMI)
   - `humanSide.ts` voluntariado, danza y mentoría
-  - `terminalCommands.ts` comandos de la consola EdwinOS v2.8.0
+  - `terminalCommands.ts` comandos de la consola EdwinOS v3.0.0
 - `src/components/` secciones de la página (Hero, Proyectos, Experiencia, Skills, Credenciales, Formación, Contacto, Terminal…).
 - `src/layouts/Layout.astro` SEO, Open Graph, JSON-LD (`hasCredential`) y Content-Security-Policy.
 

@@ -135,7 +135,7 @@ export const experiences: CompanyExperience[] = [
           "Abordé principios de Clean Core y optimización de procesos mediante IA generativa."
         ],
         modules: ["SAP Joule", "Clean Core"],
-        techStack: ["SAP Joule", "GROW with SAP", "RISE with SAP", "IA Generativa"]
+        techStack: ["GROW with SAP", "RISE with SAP", "IA Generativa"]
       },
       {
         client: "Antamina",

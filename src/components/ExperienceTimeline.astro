@@ -9,17 +9,18 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
 ---
 
 <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 relative z-10 overflow-hidden">
-  <div class="max-w-7xl mx-auto space-y-12">
+  <div class="hud-divider mb-16" aria-hidden="true"></div>
+  <div class="max-w-7xl mx-auto space-y-12 hud-reveal">
     
     <!-- Section Header -->
     <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-6">
       <div class="space-y-3 max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel border border-cyan-500/40 text-cyan-300 text-xs font-mono tracking-widest uppercase shadow-neon-cyan/20">
-          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-          <span>Trayectoria & Proyectos Corporativos</span>
+        <div class="hud-telemetry-pill text-cyan-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping"></span>
+          <span>04 // Despliegues Enterprise</span>
         </div>
-        <h2 class="text-3xl sm:text-4xl md:text-5xl font-black font-display text-white tracking-tight">
-          Experiencia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-purple-400">Profesional</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold font-display text-white tracking-tight">
+          Experiencia <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-sky-300 to-purple-300">Profesional</span>
         </h2>
         <p class="text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
           {profile.stats.experience} en SEIDOR con {profile.stats.interventions} intervenciones en implementaciones, migraciones, upgrades y rollouts para clientes de minería, salud, aviación, mercado de valores, consumo masivo, agroindustria y sector público.
@@ -41,7 +42,7 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
     </div>
 
     <!-- Main Company Spotlight: SEIDOR Consulting -->
-    <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 border border-cyan-500/40 shadow-2xl relative overflow-hidden">
+    <div class="hud-corners glass-panel radar-grid rounded-3xl p-6 sm:p-8 lg:p-10 border border-cyan-500/35 shadow-2xl relative overflow-hidden">
       
       <!-- Ambient Glow -->
       <div class="absolute -top-20 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -84,10 +85,20 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6" id="experience-cards-grid">
         {seidor.projects.map((proj, idx) => (
           <div
-            class="exp-project-card glass-panel rounded-3xl p-5 sm:p-6 lg:p-7 border border-white/10 hover:border-cyan-400/50 transition-all duration-300 flex flex-col justify-between space-y-4 group"
+            class="exp-project-card hud-card glass-panel rounded-3xl p-5 sm:p-6 border border-white/10 hover:border-cyan-400/55 transition-all duration-300 flex flex-col justify-between space-y-4 group bg-[#060c1b]/88"
             data-industry={proj.industry}
           >
             <div class="space-y-3.5">
+              <!-- Index & Active Telemetry Row -->
+              <div class="flex items-center justify-between font-mono text-[10px]">
+                <span class="text-cyan-400/80 font-bold tracking-widest">DEP_{String(idx + 1).padStart(2, '0')}</span>
+                {proj.period.includes('Actualidad') && (
+                  <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 font-bold uppercase tracking-wider">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                    Activo
+                  </span>
+                )}
+              </div>
               <!-- Top Row: Client & Industry Badge -->
               <div class="flex items-center justify-between">
                 <span class="px-3 py-1 rounded-md text-xs font-mono font-bold bg-white/5 text-cyan-300 border border-cyan-500/40 uppercase">
@@ -143,7 +154,7 @@ const industries = [...new Set(seidor.projects.map(p => p.industry))];
     </div>
 
     <!-- Previous Experience: UNJFSC -->
-    <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
+    <div class="hud-card hud-corners glass-panel rounded-3xl p-6 sm:p-8 border border-white/10">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/10">
         <div>
           <h3 class="text-xl font-bold text-white font-display">{unjfsc.company}</h3>

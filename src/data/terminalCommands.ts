@@ -9,11 +9,11 @@ export interface CommandResponse {
 const LINE = "══════════════════════════════════════════════════════════════════════";
 
 /**
- * Comandos de la consola EdwinOS v2.8.0.
+ * Comandos de la consola EdwinOS v3.0.0.
  * Fuente de verdad: CV Maestro actualizado (23 dic. 2026) y credenciales verificadas.
  */
 export const terminalCommands: Record<string, string | CommandResponse> = {
-  help: `Comandos disponibles en EdwinOS v2.8.0:
+  help: `Comandos disponibles en EdwinOS v3.0.0:
   • whoami          - Perfil profesional ejecutivo
   • certs           - 70 credenciales verificadas (SAP, Anthropic, Google, PMI)
   • experience      - Trayectoria y clientes (17 intervenciones SAP)

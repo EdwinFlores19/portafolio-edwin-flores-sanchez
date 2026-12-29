@@ -1,46 +1,51 @@
 ---
-// Footer.astro - Futuristic Terminal Footer & System Status
+// Footer.astro - Spatial HUD Telemetry Deck Footer
 import { profile } from '../data/profile';
 ---
 
-<footer class="border-t border-white/10 bg-slate-950/80 backdrop-blur-xl relative z-10 py-12 px-4 sm:px-6 lg:px-8 font-mono text-xs text-slate-400">
-  <div class="max-w-7xl mx-auto space-y-8">
-    
-    <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/5">
-      
+<footer class="relative z-10 mt-8 bg-[#03060f]/90 backdrop-blur-2xl font-mono text-xs text-slate-400">
+  <div class="hud-divider" aria-hidden="true"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24 space-y-8">
+
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+
       <!-- Brand & Status -->
       <div class="space-y-2 text-center md:text-left">
         <div class="flex items-center justify-center md:justify-start gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center font-bold text-cyan-300">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500/25 to-purple-500/25 border border-cyan-400/50 flex items-center justify-center font-bold text-cyan-300 shadow-[0_0_16px_-4px_rgba(0,243,255,0.5)]">
             E
           </div>
-          <span class="font-extrabold text-white text-base font-display">EDWIN FLORES SANCHEZ</span>
+          <div>
+            <span class="font-bold text-white text-base font-display block leading-tight">EDWIN FLORES SANCHEZ</span>
+            <span class="text-[10px] text-purple-300 font-bold tracking-widest uppercase">EDWIN.OS // v3.0.0 HUD</span>
+          </div>
         </div>
-        <p class="text-[11px] text-slate-400 max-w-md">
-          Consultor Funcional SAP S/4HANA & Ingeniero de Sistemas de Información. Especialista en MM, PS, FICO y Agentes Autónomos con IA.
+        <p class="text-[11px] text-slate-300 max-w-md leading-relaxed">
+          Consultor Funcional SAP S/4HANA &amp; Bachiller en Ingeniería de Sistemas. FI/CO, MM, PS y Automatización con Agentes de IA.
         </p>
       </div>
 
       <!-- Live Telemetry Box -->
-      <div class="glass-panel rounded-2xl p-2.5 sm:p-3 border border-white/10 flex flex-wrap items-center justify-center md:justify-start gap-2.5 sm:gap-4 text-[10px]">
+      <div class="hud-corners glass-panel rounded-2xl px-4 py-3 border border-cyan-500/25 flex flex-wrap items-center justify-center md:justify-start gap-3 sm:gap-4 text-[10px]">
         <div class="flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          <span class="text-emerald-400 font-bold">SYSTEM ONLINE</span>
+          <span class="text-emerald-300 font-bold tracking-wider">SYSTEM ONLINE</span>
         </div>
-        <span class="text-slate-400 hidden xs:inline" aria-hidden="true">•</span>
-        <span class="text-slate-200">LATAM / LIMA (UTC-5)</span>
-        <span class="text-slate-400 hidden xs:inline" aria-hidden="true">•</span>
-        <span class="text-cyan-400 font-bold">ASTRO 5 SSG</span>
+        <span class="text-slate-500 hidden xs:inline" aria-hidden="true">//</span>
+        <span class="text-slate-200 tracking-wider">LIMA_PE · UTC-5</span>
+        <span class="text-slate-500 hidden xs:inline" aria-hidden="true">//</span>
+        <span class="text-cyan-300 font-bold tracking-wider">ASTRO 5 SSG</span>
       </div>
 
       <!-- Quick Back to Top (Accessible >=44px) -->
       <div>
         <a
           href="#home"
-          class="px-4 py-2.5 min-h-[44px] rounded-xl glass-panel border border-white/10 hover:border-cyan-400 text-slate-200 hover:text-cyan-300 transition-all flex items-center gap-1.5"
+          class="btn-cyber-sheen px-4 py-2.5 min-h-[44px] rounded-xl glass-panel border border-cyan-500/30 hover:border-cyan-300 text-cyan-200 hover:text-white transition-all flex items-center gap-1.5 font-bold"
           title="Volver al inicio"
         >
-          <span>↑ Subir</span>
+          <span>↑ Volver arriba</span>
         </a>
       </div>
 
@@ -49,14 +54,14 @@ import { profile } from '../data/profile';
     <!-- Bottom Credits & Social -->
     <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400 text-center sm:text-left">
       <div>
-        © 2026 Edwin Flores Sanchez. Diseñado con arquitectura de vanguardia y construido con Astro, TypeScript & Tailwind CSS.
+        © 2026 Edwin Flores Sanchez · Spatial Enterprise HUD v3.0.0 · Astro, TypeScript &amp; Tailwind CSS.
       </div>
 
-      <div class="flex flex-wrap items-center justify-center gap-2">
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors px-2.5 py-2 min-h-[44px] flex items-center">LinkedIn</a>
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors px-2.5 py-2 min-h-[44px] flex items-center">GitHub</a>
-        <a href={profile.whatsappLink} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-400 transition-colors px-2.5 py-2 min-h-[44px] flex items-center">WhatsApp</a>
-        <a href={`mailto:${profile.email}`} class="hover:text-cyan-400 transition-colors px-2.5 py-2 min-h-[44px] flex items-center">Email</a>
+      <div class="flex flex-wrap items-center justify-center gap-1.5">
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors px-3 py-2 min-h-[44px] flex items-center rounded-lg hover:bg-white/5">LinkedIn</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors px-3 py-2 min-h-[44px] flex items-center rounded-lg hover:bg-white/5">GitHub</a>
+        <a href={profile.whatsappLink} target="_blank" rel="noopener noreferrer" class="hover:text-cyan-300 transition-colors px-3 py-2 min-h-[44px] flex items-center rounded-lg hover:bg-white/5">WhatsApp</a>
+        <a href={`mailto:${profile.email}`} class="hover:text-cyan-300 transition-colors px-3 py-2 min-h-[44px] flex items-center rounded-lg hover:bg-white/5">Email</a>
       </div>
     </div>
 

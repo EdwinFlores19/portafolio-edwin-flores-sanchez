@@ -3,23 +3,27 @@
 import { profile } from '../data/profile';
 ---
 
-<header class="fixed top-3 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 max-w-7xl mx-auto pointer-events-none">
-  <div class="pointer-events-auto glass-panel rounded-2xl sm:rounded-full px-4 sm:px-6 py-2.5 sm:py-3 flex items-center justify-between border border-cyan-500/20 shadow-neon-cyan/20 backdrop-blur-xl transition-all duration-300">
+<header class="fixed top-3.5 sm:top-5 inset-x-0 z-50 px-3 sm:px-6 max-w-7xl mx-auto pointer-events-none">
+  <div class="pointer-events-auto relative rounded-2xl sm:rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between bg-[#050a16]/82 border border-cyan-400/25 shadow-[0_12px_40px_rgba(0,0,0,0.62),0_0_28px_rgba(0,243,255,0.12),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl transition-all duration-300 overflow-hidden">
+    <!-- Top Specular Laser Edge -->
+    <div class="pointer-events-none absolute top-0 left-10 right-10 h-px bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" aria-hidden="true"></div>
     
     <!-- Brand / Name with Cyber Accent -->
     <a href="#home" class="flex items-center gap-2.5 min-h-[44px] group">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-purple-600 p-[1.5px] group-hover:shadow-neon-cyan transition-all duration-300">
-        <div class="w-full h-full bg-deep-obsidian rounded-[10px] flex items-center justify-center font-mono font-black text-cyan-400 group-hover:scale-105 transition-transform text-sm">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-500 p-[1.5px] group-hover:shadow-neon-cyan transition-all duration-300">
+        <div class="w-full h-full bg-[#040814] rounded-[10px] flex items-center justify-center font-mono font-black text-cyan-300 group-hover:scale-105 transition-transform text-sm">
           E
         </div>
       </div>
       <div>
-        <span class="font-extrabold tracking-wider text-sm sm:text-base text-white group-hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-mono">
+        <span class="font-extrabold tracking-wider text-sm sm:text-base text-white group-hover:text-cyan-300 transition-colors flex items-center gap-1.5 font-mono">
           EDWIN.FS
         </span>
-        <span class="hidden md:flex items-center gap-1.5 text-[10px] text-cyan-400/80 font-mono tracking-tighter">
+        <span class="hidden md:flex items-center gap-1.5 text-[10px] text-cyan-300/90 font-mono tracking-tight">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-          SAP S/4HANA & AI
+          <span>SAP S/4HANA &amp; AI</span>
+          <span class="text-slate-500">·</span>
+          <span class="text-purple-300 font-bold">v3.0</span>
         </span>
       </div>
     </a>
@@ -53,7 +57,7 @@ import { profile } from '../data/profile';
         href={profile.whatsappLink}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[44px] rounded-full text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 to-cyan-300 hover:from-cyan-300 hover:to-white shadow-neon-cyan transition-all active:scale-95 duration-200 hover:-translate-y-0.5"
+        class="btn-cyber-sheen inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 min-h-[44px] rounded-full text-xs font-bold text-slate-950 bg-gradient-to-r from-cyan-400 via-sky-300 to-cyan-300 hover:from-cyan-300 hover:to-white shadow-neon-cyan transition-all active:scale-95 duration-200 hover:-translate-y-0.5"
       >
         <span class="hidden xs:inline">Contactar</span>
         <span class="xs:hidden">Chat</span>
